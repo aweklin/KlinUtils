@@ -20,6 +20,11 @@ public interface INavigationProvider
     string Uri { get; }
 
     /// <summary>
+    /// Gets an abstraction for querying and managing URI navigation.
+    /// </summary>
+    NavigationManager NavigationManager { get; }
+
+    /// <summary>
     /// Gets a relative URI path.
     /// Given a base URI (e.g., one previously returned by NavigationManager.BaseUri), converts an absolute URI into one relative to the base URI prefix.
     /// </summary>
@@ -79,4 +84,11 @@ public interface INavigationProvider
     /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
     /// <returns>ValueTask.</returns>
     ValueTask GotoAsync(int delta, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Refreshes the current page.
+    /// </summary>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>ValueTask.</returns>
+    ValueTask RefreshAsync(CancellationToken cancellationToken = default);
 }

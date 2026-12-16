@@ -25,7 +25,21 @@ public sealed partial class TextFieldComponent : ComponentBase
     [Parameter]
     public bool IsRequired { get; set; }
 
+    [Parameter]
+    public int MinLength { get; set; } = 0;
+
+    [Parameter]
+    public int MaxLength { get; set; } = int.MaxValue;
+
+    [Parameter]
+    public double MinValue { get; set; } = double.MinValue;
+
+    [Parameter]
+    public double MaxValue { get; set; } = double.MaxValue;
+
     public bool IsEnabled => !IsDisabled;
+
+    public bool IsNumber => Type.Equals("number", StringComparison.OrdinalIgnoreCase);
 
     public async Task SetValue(string value)
     {

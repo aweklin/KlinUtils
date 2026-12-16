@@ -1,8 +1,28 @@
-﻿<input type="@Type"
-       placeholder="@Placeholder"
-       @bind-value="@Value"
-       @oninput="@OnValueChanged"
-       class="@CssClass"
-       required="@IsRequired"
-       disabled="@IsDisabled"
-       autocomplete="off" />
+﻿@if (IsNumber)
+{
+       <input type="@Type"
+              placeholder="@Placeholder"
+              @bind-value="@Value"
+              @oninput="@OnValueChanged"
+              class="@CssClass"
+              required="@IsRequired"
+              disabled="@IsDisabled"
+              autocomplete="off"
+              minlength="@MinLength"
+              maxlength="@MaxLength"
+              min="@MinValue"
+              max="@MaxValue" />
+}
+else
+{
+       <input type="@Type"
+              placeholder="@Placeholder"
+              @bind-value="@Value"
+              @oninput="@OnValueChanged"
+              class="@CssClass"
+              required="@IsRequired"
+              disabled="@IsDisabled"
+              autocomplete="off"
+              minlength="@MinLength"
+              maxlength="@MaxLength" />
+}
