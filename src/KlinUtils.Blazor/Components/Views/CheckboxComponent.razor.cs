@@ -26,6 +26,11 @@ public sealed partial class CheckboxComponent : ComponentBase
 
     public Task ToggleCheckChanged()
     {
+        if (IsDisabled)
+        {
+            return Task.CompletedTask;
+        }
+
         IsChecked = !IsChecked;
         return IsCheckedChanged.InvokeAsync(IsChecked);
     }

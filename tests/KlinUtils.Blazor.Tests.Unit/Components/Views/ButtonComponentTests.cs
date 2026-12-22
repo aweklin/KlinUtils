@@ -6,12 +6,12 @@ using KlinUtils.Blazor.Components.Views;
 
 namespace KlinUtils.Blazor.Tests.Unit.Components.Views;
 
-public class ButtonComponentTests : TestContext
+public class ButtonComponentTests : BunitContext
 {
     [Fact]
     public void ShouldDefaultButtonWithLabel()
     {
-        IRenderedComponent<ButtonComponent> cut = RenderComponent<ButtonComponent>();
+        IRenderedComponent<ButtonComponent> cut = Render<ButtonComponent>();
 
         cut.MarkupMatches($"""
             <button type="button"  class="text-black border border-gray-300 rounded-md px-6 py-3 mb-3">
@@ -24,7 +24,7 @@ public class ButtonComponentTests : TestContext
     public void ShouldRenderButtonWithCustomLabel()
     {
         IRenderedComponent<ButtonComponent> cut =
-            RenderComponent<ButtonComponent>(p => p.Add(prop => prop.Label, "Click Me"));
+            Render<ButtonComponent>(p => p.Add(prop => prop.Label, "Click Me"));
 
         cut.Find("div").TextContent.Should().Be("Click Me");
     }
@@ -32,7 +32,7 @@ public class ButtonComponentTests : TestContext
     [Fact]
     public void ShouldRenderContentInsteadOfLabel()
     {
-        IRenderedComponent<ButtonComponent> cut = RenderComponent<ButtonComponent>(p =>
+        IRenderedComponent<ButtonComponent> cut = Render<ButtonComponent>(p =>
             p.Add(prop => prop.Content, (builder) => builder.AddContent(0, "Custom Content")));
 
         cut.Markup.Contains("Custom Content", StringComparison.OrdinalIgnoreCase).Should().BeTrue();
@@ -44,7 +44,7 @@ public class ButtonComponentTests : TestContext
     {
         bool clicked = false;
         IRenderedComponent<ButtonComponent> cut =
-            RenderComponent<ButtonComponent>(p => p.Add(prop => prop.OnClick, () => clicked = true));
+            Render<ButtonComponent>(p => p.Add(prop => prop.OnClick, () => clicked = true));
 
         cut.Find("button").Click();
 
@@ -55,7 +55,7 @@ public class ButtonComponentTests : TestContext
     public void ShouldRespectIsDisabledState()
     {
         IRenderedComponent<ButtonComponent> cut =
-            RenderComponent<ButtonComponent>(p => p.Add(prop => prop.IsDisabled, true));
+            Render<ButtonComponent>(p => p.Add(prop => prop.IsDisabled, true));
 
         AngleSharp.Dom.IElement button = cut.Find("button");
         button.HasAttribute("disabled").Should().BeTrue();
@@ -65,7 +65,7 @@ public class ButtonComponentTests : TestContext
     public void Enable_ShouldMakeButtonEnabled()
     {
         IRenderedComponent<ButtonComponent> cut =
-            RenderComponent<ButtonComponent>(p => p.Add(prop => prop.IsDisabled, true));
+            Render<ButtonComponent>(p => p.Add(prop => prop.IsDisabled, true));
 
         cut.Instance.Enable();
         cut.Render(); // Force re-render after manual change
@@ -78,7 +78,7 @@ public class ButtonComponentTests : TestContext
     public void Disable_ShouldMakeButtonDisabled()
     {
         IRenderedComponent<ButtonComponent> cut =
-            RenderComponent<ButtonComponent>(p => p.Add(prop => prop.IsDisabled, false));
+            Render<ButtonComponent>(p => p.Add(prop => prop.IsDisabled, false));
 
         cut.Instance.Disable();
         cut.Render(); // Force re-render
@@ -90,7 +90,7 @@ public class ButtonComponentTests : TestContext
     [Fact]
     public void SetLabel_ShouldUpdateLabel()
     {
-        IRenderedComponent<ButtonComponent> cut = RenderComponent<ButtonComponent>();
+        IRenderedComponent<ButtonComponent> cut = Render<ButtonComponent>();
         cut.Instance.SetLabel("Updated");
         cut.Render();
 
@@ -102,7 +102,7 @@ public class ButtonComponentTests : TestContext
     {
         Uri imageUri = new Uri("https://example.com/icon.png");
 
-        IRenderedComponent<ButtonComponent> cut = RenderComponent<ButtonComponent>(parameters => parameters
+        IRenderedComponent<ButtonComponent> cut = Render<ButtonComponent>(parameters => parameters
             .Add(p => p.UseImage, true)
             .Add(p => p.ImageUrl, imageUri)
             .Add(p => p.ImageAlt, "Sample icon")
@@ -118,7 +118,7 @@ public class ButtonComponentTests : TestContext
     [Fact]
     public void ShouldNotRenderImage_WhenUseImageIsFalse()
     {
-        IRenderedComponent<ButtonComponent> cut = RenderComponent<ButtonComponent>(parameters => parameters
+        IRenderedComponent<ButtonComponent> cut = Render<ButtonComponent>(parameters => parameters
             .Add(p => p.UseImage, false)
             .Add(p => p.ImageUrl, new Uri("https://example.com/icon.png")));
 
@@ -128,10 +128,18 @@ public class ButtonComponentTests : TestContext
     [Fact]
     public void ShouldNotRenderImage_WhenImageUrlIsNull()
     {
-        IRenderedComponent<ButtonComponent> cut = RenderComponent<ButtonComponent>(parameters => parameters
+        IRenderedComponent<ButtonComponent> cut = Render<ButtonComponent>(parameters => parameters
             .Add(p => p.UseImage, true)
             .Add(p => p.ImageUrl, null));
 
         cut.FindAll("img").Should().BeEmpty();
+    }
+
+    [Fact]
+    public void ShouldRenderRequestedType()
+    {
+        IRenderedComponent<ButtonComponent> cut = Render<ButtonComponent>(p => p.Add(c => c.Type, "submit"));
+
+        cut.Find("button").GetAttribute("type").Should().Be("submit");
     }
 }

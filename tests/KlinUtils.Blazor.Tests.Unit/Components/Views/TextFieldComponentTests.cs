@@ -8,13 +8,13 @@ using Microsoft.AspNetCore.Components;
 
 namespace KlinUtils.Blazor.Tests.Unit.Components.Views;
 
-public class TextFieldComponentTests : TestContext
+public class TextFieldComponentTests : BunitContext
 {
     [Fact]
     public void ShouldRenderWithDefaultAttributes()
     {
         IRenderedComponent<TextFieldComponent> cut =
-            RenderComponent<TextFieldComponent>();
+            Render<TextFieldComponent>();
 
         AngleSharp.Dom.IElement input = cut.Find("input");
 
@@ -30,7 +30,7 @@ public class TextFieldComponentTests : TestContext
     public void ShouldRenderWithCustomProperties()
     {
         IRenderedComponent<TextFieldComponent> cut =
-            RenderComponent<TextFieldComponent>(p => p
+            Render<TextFieldComponent>(p => p
             .Add(c => c.Type, "email")
             .Add(c => c.Value, "user@example.com")
             .Add(c => c.Placeholder, "Enter email")
@@ -54,7 +54,7 @@ public class TextFieldComponentTests : TestContext
         string? updated = null;
 
         IRenderedComponent<TextFieldComponent> cut =
-            RenderComponent<TextFieldComponent>(p =>
+            Render<TextFieldComponent>(p =>
             p.Add(c => c.ValueChanged, EventCallback.Factory.Create<string>(this, v => updated = v)));
 
         await cut.Instance.SetValue("new text");
@@ -69,7 +69,7 @@ public class TextFieldComponentTests : TestContext
         string? updated = null;
 
         IRenderedComponent<TextFieldComponent> cut =
-            RenderComponent<TextFieldComponent>(p =>
+            Render<TextFieldComponent>(p =>
             p.Add(c => c.ValueChanged, EventCallback.Factory.Create<string>(this, v => updated = v)));
 
         AngleSharp.Dom.IElement input = cut.Find("input");
@@ -84,7 +84,7 @@ public class TextFieldComponentTests : TestContext
     public void Enable_Disable_ShouldToggleFieldState()
     {
         IRenderedComponent<TextFieldComponent> cut =
-            RenderComponent<TextFieldComponent>(p => p.Add(c => c.IsDisabled, true));
+            Render<TextFieldComponent>(p => p.Add(c => c.IsDisabled, true));
 
         cut.Instance.Enable();
         cut.Render();

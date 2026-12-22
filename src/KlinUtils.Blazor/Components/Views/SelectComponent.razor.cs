@@ -1,27 +1,13 @@
+using System.Globalization;
+
 using Microsoft.AspNetCore.Components;
 
 namespace KlinUtils.Blazor.Components.Views;
 
 public sealed partial class SelectComponent<T> : ComponentBase
 {
-    private T _internalValue = default!;
-
     [Parameter]
-#pragma warning disable BL0007 // Component parameters should be auto properties
-    public T Value
-#pragma warning restore BL0007 // Component parameters should be auto properties
-    {
-        get => _internalValue;
-        set
-        {
-            if (!EqualityComparer<T>.Default.Equals(value, default!) &&
-                !EqualityComparer<T>.Default.Equals(_internalValue, value))
-            {
-                _internalValue = value;
-                _ = ValueChanged.InvokeAsync(value);
-            }
-        }
-    }
+    public T Value { get; set; } = default!;
 
     [Parameter]
     public string CssClass { get; set; } = "w-full mt-1 px-4 py-2 border rounded focus:ring-green-500 focus:border-green-500";
@@ -52,6 +38,19 @@ public sealed partial class SelectComponent<T> : ComponentBase
             : typeof(T) == typeof(int) || typeof(T) == typeof(double)
                 ? (T)(object)0
                 : default!;
+
+    private static object PlaceholderValue => (object?)DefaultValue ?? string.Empty;
+
+    private bool HasEmptyPlaceholder =>
+        !string.IsNullOrWhiteSpace(Placeholder) && string.IsNullOrWhiteSpace(InitialValue);
+
+    private string? SelectedOption =>
+        Value switch
+        {
+            null => HasEmptyPlaceholder ? string.Empty : null,
+            bool value => value ? "true" : "false",
+            _ => BindConverter.FormatValue(Value, CultureInfo.CurrentCulture)?.ToString(),
+        };
 
     public async Task SetValue(T value)
     {
@@ -85,15 +84,22 @@ public sealed partial class SelectComponent<T> : ComponentBase
             : typeof(T).IsEnum
             ? (T)Enum.Parse(typeof(T), value)
             : typeof(T) == typeof(int)
-            ? (T)(object)int.Parse(value, System.Globalization.CultureInfo.InvariantCulture)
+            ? (T)(object)int.Parse(value, CultureInfo.InvariantCulture)
             : typeof(T) == typeof(long)
-            ? (T)(object)long.Parse(value, System.Globalization.CultureInfo.InvariantCulture)
+            ? (T)(object)long.Parse(value, CultureInfo.InvariantCulture)
             : typeof(T) == typeof(double)
-            ? (T)(object)double.Parse(value, System.Globalization.CultureInfo.InvariantCulture)
+            ? (T)(object)double.Parse(value, CultureInfo.InvariantCulture)
             : typeof(T) == typeof(decimal)
-            ? (T)(object)decimal.Parse(value, System.Globalization.CultureInfo.InvariantCulture)
+            ? (T)(object)decimal.Parse(value, CultureInfo.InvariantCulture)
             : typeof(T) == typeof(bool)
             ? (T)(object)bool.Parse(value)
             : throw new InvalidOperationException($"Cannot convert '{value}' to type {typeof(T)}.");
+    }
+
+    private Task SetSelectedOption(string? option)
+    {
+        return BindConverter.TryConvertTo(option, CultureInfo.CurrentCulture, out T? value)
+            ? SetValue(value!)
+            : Task.CompletedTask;
     }
 }

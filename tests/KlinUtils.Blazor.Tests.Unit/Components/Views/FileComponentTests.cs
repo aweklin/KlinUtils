@@ -11,12 +11,12 @@ using NSubstitute;
 
 namespace KlinUtils.Blazor.Tests.Unit.Components.Views;
 
-public class FileComponentTests : TestContext
+public class FileComponentTests : BunitContext
 {
     [Fact]
     public void ShouldRenderInputFile_WithDefaultClass()
     {
-        IRenderedComponent<FileComponent> cut = RenderComponent<FileComponent>();
+        IRenderedComponent<FileComponent> cut = Render<FileComponent>();
 
         AngleSharp.Dom.IElement input = cut.Find("input[type='file']");
         input.ClassList.Should().Contain("w-full");
@@ -26,7 +26,7 @@ public class FileComponentTests : TestContext
     [Fact]
     public void ShouldRenderDisabled_WhenIsDisabledIsTrue()
     {
-        IRenderedComponent<FileComponent> cut = RenderComponent<FileComponent>(p => p.Add(c => c.IsDisabled, true));
+        IRenderedComponent<FileComponent> cut = Render<FileComponent>(p => p.Add(c => c.IsDisabled, true));
 
         AngleSharp.Dom.IElement input = cut.Find("input[type='file']");
         input.HasAttribute("disabled").Should().BeTrue();
@@ -35,7 +35,7 @@ public class FileComponentTests : TestContext
     [Fact]
     public void Enable_ShouldAllowFileInput()
     {
-        IRenderedComponent<FileComponent> cut = RenderComponent<FileComponent>(p => p.Add(c => c.IsDisabled, true));
+        IRenderedComponent<FileComponent> cut = Render<FileComponent>(p => p.Add(c => c.IsDisabled, true));
         cut.Instance.Enable();
         cut.Render();
 
@@ -46,7 +46,7 @@ public class FileComponentTests : TestContext
     [Fact]
     public void Disable_ShouldDisableFileInput()
     {
-        IRenderedComponent<FileComponent> cut = RenderComponent<FileComponent>(p => p.Add(c => c.IsDisabled, false));
+        IRenderedComponent<FileComponent> cut = Render<FileComponent>(p => p.Add(c => c.IsDisabled, false));
         cut.Instance.Disable();
         cut.Render();
 
@@ -60,7 +60,7 @@ public class FileComponentTests : TestContext
         IBrowserFile file = Substitute.For<IBrowserFile>();
         IBrowserFile? selected = null;
 
-        IRenderedComponent<FileComponent> cut = RenderComponent<FileComponent>(p =>
+        IRenderedComponent<FileComponent> cut = Render<FileComponent>(p =>
             p.Add(c => c.SelectedFileChanged, EventCallback.Factory.Create<IBrowserFile>(this, f => selected = f)));
 
         await cut.Instance.SetSelectedFile(file);
@@ -77,7 +77,7 @@ public class FileComponentTests : TestContext
 
         InputFileChangeEventArgs changeArgs = new([file]);
 
-        IRenderedComponent<FileComponent> cut = RenderComponent<FileComponent>(p =>
+        IRenderedComponent<FileComponent> cut = Render<FileComponent>(p =>
             p.Add(c => c.SelectedFileChanged, EventCallback.Factory.Create<IBrowserFile>(this, f => selected = f)));
 
         await cut.Instance.OnSelectedFileChanged(changeArgs);
@@ -89,7 +89,7 @@ public class FileComponentTests : TestContext
     [Fact]
     public async Task OnSelectedFileChanged_ShouldThrow_IfArgsIsNull()
     {
-        IRenderedComponent<FileComponent> cut = RenderComponent<FileComponent>();
+        IRenderedComponent<FileComponent> cut = Render<FileComponent>();
         await Assert.ThrowsAsync<ArgumentNullException>(() => cut.Instance.OnSelectedFileChanged(null!));
     }
 }

@@ -10,13 +10,13 @@ using Microsoft.AspNetCore.Components;
 
 namespace KlinUtils.Blazor.Tests.Unit.Components.Views;
 
-public class DateOnlyComponentTests : TestContext
+public class DateOnlyComponentTests : BunitContext
 {
   [Fact]
   public void ShouldRenderWithDefaultAttributes()
   {
     IRenderedComponent<DateOnlyComponent> cut =
-        RenderComponent<DateOnlyComponent>();
+        Render<DateOnlyComponent>();
 
     AngleSharp.Dom.IElement input = cut.Find("input");
 
@@ -35,7 +35,7 @@ public class DateOnlyComponentTests : TestContext
     DateOnly value = new(2026, 11, 19);
 
     IRenderedComponent<DateOnlyComponent> cut =
-        RenderComponent<DateOnlyComponent>(p => p
+        Render<DateOnlyComponent>(p => p
             .Add(c => c.Value, value)
             .Add(c => c.Placeholder, "Select date")
             .Add(c => c.CssClass, "bg-white border-gray-300")
@@ -64,7 +64,7 @@ public class DateOnlyComponentTests : TestContext
     DateOnly? updated = null;
 
     IRenderedComponent<DateOnlyComponent> cut =
-        RenderComponent<DateOnlyComponent>(p =>
+        Render<DateOnlyComponent>(p =>
             p.Add(
                 c => c.ValueChanged,
                 EventCallback.Factory.Create<DateOnly>(
@@ -85,7 +85,7 @@ public class DateOnlyComponentTests : TestContext
     DateOnly? updated = null;
 
     IRenderedComponent<DateOnlyComponent> cut =
-        RenderComponent<DateOnlyComponent>(p =>
+        Render<DateOnlyComponent>(p =>
             p.Add(
                 c => c.ValueChanged,
                 EventCallback.Factory.Create<DateOnly>(
@@ -115,7 +115,7 @@ public class DateOnlyComponentTests : TestContext
     DateOnly? updated = null;
 
     IRenderedComponent<DateOnlyComponent> cut =
-        RenderComponent<DateOnlyComponent>(p => p
+        Render<DateOnlyComponent>(p => p
             .Add(c => c.Value, original)
             .Add(
                 c => c.ValueChanged,
@@ -143,7 +143,7 @@ public class DateOnlyComponentTests : TestContext
     DateOnly original = new(2026, 01, 01);
 
     IRenderedComponent<DateOnlyComponent> cut =
-        RenderComponent<DateOnlyComponent>(p =>
+        Render<DateOnlyComponent>(p =>
             p.Add(c => c.Value, original));
 
     await cut.Instance.OnValueChanged(
@@ -159,7 +159,7 @@ public class DateOnlyComponentTests : TestContext
   public void Enable_Disable_ShouldToggleFieldState()
   {
     IRenderedComponent<DateOnlyComponent> cut =
-        RenderComponent<DateOnlyComponent>(
+        Render<DateOnlyComponent>(
             p => p.Add(c => c.IsDisabled, true));
 
     cut.Instance.Enable();
@@ -187,7 +187,7 @@ public class DateOnlyComponentTests : TestContext
     DateOnly value = new(2026, 12, 31);
 
     IRenderedComponent<DateOnlyComponent> cut =
-        RenderComponent<DateOnlyComponent>(p =>
+        Render<DateOnlyComponent>(p =>
             p.Add(c => c.Value, value));
 
     cut.Find("input")
@@ -200,7 +200,7 @@ public class DateOnlyComponentTests : TestContext
   public void DefaultDateValue_ShouldRenderEmptyString()
   {
     IRenderedComponent<DateOnlyComponent> cut =
-        RenderComponent<DateOnlyComponent>(p =>
+        Render<DateOnlyComponent>(p =>
             p.Add(c => c.Value, default));
 
     cut.Find("input")
@@ -217,7 +217,7 @@ public class DateOnlyComponentTests : TestContext
       string dateText)
   {
     IRenderedComponent<DateOnlyComponent> cut =
-        RenderComponent<DateOnlyComponent>();
+        Render<DateOnlyComponent>();
 
     await cut.Instance.OnValueChanged(
         new ChangeEventArgs
@@ -230,7 +230,6 @@ public class DateOnlyComponentTests : TestContext
   }
 
   [Theory]
-  [InlineData("")]
   [InlineData("abc")]
   [InlineData("99/99/9999")]
   [InlineData("invalid")]
@@ -240,7 +239,7 @@ public class DateOnlyComponentTests : TestContext
     DateOnly original = new(2026, 01, 01);
 
     IRenderedComponent<DateOnlyComponent> cut =
-        RenderComponent<DateOnlyComponent>(p =>
+        Render<DateOnlyComponent>(p =>
             p.Add(c => c.Value, original));
 
     await cut.Instance.OnValueChanged(
@@ -250,5 +249,39 @@ public class DateOnlyComponentTests : TestContext
         });
 
     cut.Instance.Value.Should().Be(original);
+  }
+
+  [Fact]
+  public void ClearingInput_ShouldClearValueAndFireCallback()
+  {
+    List<DateOnly> calls = [];
+    IRenderedComponent<DateOnlyComponent> cut =
+        Render<DateOnlyComponent>(p => p
+            .Add(c => c.Value, new DateOnly(2026, 01, 01))
+            .Add(c => c.ValueChanged, calls.Add));
+
+    cut.Find("input").Input(string.Empty);
+
+    cut.Instance.ValueToDisplay.Should().BeEmpty();
+    calls.Should().Equal(default(DateOnly));
+  }
+
+  [Fact]
+  public void Input_ShouldIgnoreCultureCalendar()
+  {
+    CultureInfo original = CultureInfo.CurrentCulture;
+    CultureInfo.CurrentCulture = new CultureInfo("th-TH");
+    try
+    {
+      IRenderedComponent<DateOnlyComponent> cut = Render<DateOnlyComponent>();
+
+      cut.Find("input").Input("2026-12-22");
+
+      cut.Instance.Value.Should().Be(new DateOnly(2026, 12, 22));
+    }
+    finally
+    {
+      CultureInfo.CurrentCulture = original;
+    }
   }
 }

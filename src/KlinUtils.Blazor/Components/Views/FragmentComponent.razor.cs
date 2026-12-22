@@ -11,6 +11,12 @@ public sealed partial class FragmentComponent : ComponentBase
     public RenderFragment? Content { get; set; }
 
     /// <summary>
+    /// Gets or sets the markup placed directly between the component's tags. Ignored when <see cref="Content"/> is set.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
     /// Gets or sets the CSS class for the fragment.
     /// </summary>
     [Parameter]

@@ -6,12 +6,12 @@ using KlinUtils.Blazor.Components.Views;
 
 namespace KlinUtils.Blazor.Tests.Unit.Components.Views;
 
-public class ModalDialogComponentTests : TestContext
+public class ModalDialogComponentTests : BunitContext
 {
     [Fact]
     public void ShouldNotRenderModal_WhenIsVisibleIsFalse()
     {
-        IRenderedComponent<ModalDialogComponent> cut = RenderComponent<ModalDialogComponent>(p =>
+        IRenderedComponent<ModalDialogComponent> cut = Render<ModalDialogComponent>(p =>
             p.Add(c => c.IsVisible, false)
                 .Add(c => c.ModalContent, b => b.AddContent(0, "Hello Modal")));
 
@@ -22,7 +22,7 @@ public class ModalDialogComponentTests : TestContext
     [Fact]
     public void ShouldRenderModalContent_WhenIsVisibleIsTrue()
     {
-        IRenderedComponent<ModalDialogComponent> cut = RenderComponent<ModalDialogComponent>(p =>
+        IRenderedComponent<ModalDialogComponent> cut = Render<ModalDialogComponent>(p =>
             p.Add(c => c.IsVisible, true)
                 .Add(c => c.ModalContent, b => b.AddContent(0, "Welcome to the modal!")));
 
@@ -41,7 +41,7 @@ public class ModalDialogComponentTests : TestContext
     [Fact]
     public void Show_ShouldMakeModalVisible()
     {
-        IRenderedComponent<ModalDialogComponent> cut = RenderComponent<ModalDialogComponent>(p =>
+        IRenderedComponent<ModalDialogComponent> cut = Render<ModalDialogComponent>(p =>
             p.Add(c => c.IsVisible, false)
                 .Add(c => c.ModalContent, b => b.AddContent(0, "Dynamic Content")));
 
@@ -54,7 +54,7 @@ public class ModalDialogComponentTests : TestContext
     [Fact]
     public void Hide_ShouldMakeModalDisappear()
     {
-        IRenderedComponent<ModalDialogComponent> cut = RenderComponent<ModalDialogComponent>(p =>
+        IRenderedComponent<ModalDialogComponent> cut = Render<ModalDialogComponent>(p =>
             p.Add(c => c.IsVisible, true)
                 .Add(c => c.ModalContent, b => b.AddContent(0, "Closing soon...")));
 
@@ -67,7 +67,7 @@ public class ModalDialogComponentTests : TestContext
     [Fact]
     public void ShouldNotRender_WhenIsVisibleIsFalse()
     {
-        IRenderedComponent<ModalDialogComponent> cut = RenderComponent<ModalDialogComponent>(p =>
+        IRenderedComponent<ModalDialogComponent> cut = Render<ModalDialogComponent>(p =>
             p.Add(c => c.IsVisible, false)
              .Add(c => c.ModalContent, b => b.AddContent(0, "Nothing to see here.")));
 
@@ -77,7 +77,7 @@ public class ModalDialogComponentTests : TestContext
     [Fact]
     public void ShouldRenderFullModalMarkup_WhenIsVisibleIsTrue()
     {
-        IRenderedComponent<ModalDialogComponent> cut = RenderComponent<ModalDialogComponent>(p =>
+        IRenderedComponent<ModalDialogComponent> cut = Render<ModalDialogComponent>(p =>
             p.Add(c => c.IsVisible, true)
              .Add(c => c.ModalContent, b => b.AddContent(0, "🚀 Modal loaded")));
 
@@ -92,7 +92,7 @@ public class ModalDialogComponentTests : TestContext
     [Fact]
     public void Show_ShouldToggleVisibilityToTrue()
     {
-        IRenderedComponent<ModalDialogComponent> cut = RenderComponent<ModalDialogComponent>(p =>
+        IRenderedComponent<ModalDialogComponent> cut = Render<ModalDialogComponent>(p =>
             p.Add(c => c.IsVisible, false)
              .Add(c => c.ModalContent, b => b.AddContent(0, "Animated pop")));
 
@@ -105,7 +105,7 @@ public class ModalDialogComponentTests : TestContext
     [Fact]
     public void Hide_ShouldToggleVisibilityToFalse()
     {
-        IRenderedComponent<ModalDialogComponent> cut = RenderComponent<ModalDialogComponent>(p =>
+        IRenderedComponent<ModalDialogComponent> cut = Render<ModalDialogComponent>(p =>
             p.Add(c => c.IsVisible, true)
              .Add(c => c.ModalContent, b => b.AddContent(0, "Closing...")));
 
@@ -118,7 +118,7 @@ public class ModalDialogComponentTests : TestContext
     [Fact]
     public void ShouldRespectAccessibilityAttributes()
     {
-        IRenderedComponent<ModalDialogComponent> cut = RenderComponent<ModalDialogComponent>(p =>
+        IRenderedComponent<ModalDialogComponent> cut = Render<ModalDialogComponent>(p =>
             p.Add(c => c.IsVisible, true)
              .Add(c => c.ModalContent, b => b.AddContent(0, "<strong>Secure Dialog</strong>")));
 
@@ -126,5 +126,18 @@ public class ModalDialogComponentTests : TestContext
         modal.HasAttribute("aria-modal").Should().BeTrue();
         modal.GetAttribute("id").Should().Be("otp-modal");
         modal.GetAttribute("aria-labelledby").Should().Be("modal-title");
+    }
+
+    [Fact]
+    public void ShowAndHide_ShouldRefreshWithoutManualRender()
+    {
+        IRenderedComponent<ModalDialogComponent> cut = Render<ModalDialogComponent>(p =>
+            p.Add(c => c.ModalContent, b => b.AddContent(0, "Hello")));
+
+        cut.Instance.Show();
+        cut.WaitForAssertion(() => cut.Markup.Should().Contain("Hello"));
+
+        cut.Instance.Hide();
+        cut.WaitForAssertion(() => cut.Markup.Should().BeEmpty());
     }
 }

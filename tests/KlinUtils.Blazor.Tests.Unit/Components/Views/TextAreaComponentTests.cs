@@ -8,13 +8,13 @@ using Microsoft.AspNetCore.Components;
 
 namespace KlinUtils.Blazor.Tests.Unit.Components.Views;
 
-public class TextAreaComponentTests : TestContext
+public class TextAreaComponentTests : BunitContext
 {
     [Fact]
     public void ShouldRenderWithDefaultAttributes()
     {
         IRenderedComponent<TextAreaComponent> cut =
-            RenderComponent<TextAreaComponent>();
+            Render<TextAreaComponent>();
 
         AngleSharp.Dom.IElement textarea = cut.Find("textarea");
 
@@ -30,7 +30,7 @@ public class TextAreaComponentTests : TestContext
     public void ShouldRenderWithCustomProperties()
     {
         IRenderedComponent<TextAreaComponent> cut =
-            RenderComponent<TextAreaComponent>(p => p
+            Render<TextAreaComponent>(p => p
             .Add(c => c.Value, "user@example.com")
             .Add(c => c.Placeholder, "Enter email")
             .Add(c => c.CssClass, "bg-white border-gray-300")
@@ -52,7 +52,7 @@ public class TextAreaComponentTests : TestContext
         string? updated = null;
 
         IRenderedComponent<TextAreaComponent> cut =
-            RenderComponent<TextAreaComponent>(p =>
+            Render<TextAreaComponent>(p =>
             p.Add(c => c.ValueChanged, EventCallback.Factory.Create<string>(this, v => updated = v)));
 
         await cut.Instance.SetValue("new text");
@@ -67,7 +67,7 @@ public class TextAreaComponentTests : TestContext
         string? updated = null;
 
         IRenderedComponent<TextAreaComponent> cut =
-            RenderComponent<TextAreaComponent>(p =>
+            Render<TextAreaComponent>(p =>
             p.Add(c => c.ValueChanged, EventCallback.Factory.Create<string>(this, v => updated = v)));
 
         AngleSharp.Dom.IElement textArea = cut.Find("textarea");
@@ -82,7 +82,7 @@ public class TextAreaComponentTests : TestContext
     public void Enable_Disable_ShouldToggleFieldState()
     {
         IRenderedComponent<TextAreaComponent> cut =
-            RenderComponent<TextAreaComponent>(p => p.Add(c => c.IsDisabled, true));
+            Render<TextAreaComponent>(p => p.Add(c => c.IsDisabled, true));
 
         cut.Instance.Enable();
         cut.Render();
@@ -101,7 +101,7 @@ public class TextAreaComponentTests : TestContext
     public void Enable_Disable_ShouldSetRows()
     {
         IRenderedComponent<TextAreaComponent> cut =
-            RenderComponent<TextAreaComponent>(p => p.Add(c => c.Rows, 5));
+            Render<TextAreaComponent>(p => p.Add(c => c.Rows, 5));
 
         cut.Render();
 
