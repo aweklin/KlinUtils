@@ -7,6 +7,9 @@ namespace KlinUtils.Blazor.Components.Views;
 
 public partial class NumberTextFieldComponent<T> : ComponentBase
 {
+    private string? _inputText;
+    private T _inputValue = default!;
+
     [Parameter]
     public T Value { get; set; } = default!;
 
@@ -29,10 +32,13 @@ public partial class NumberTextFieldComponent<T> : ComponentBase
 
     protected string CurrentValueAsString
     {
-        get => (string)BindConverter.FormatValue(Value)!;
+        // While the user is typing, show exactly what they typed so the field is not reformatted under the cursor.
+        get => _inputText is not null && EqualityComparer<T>.Default.Equals(Value, _inputValue)
+            ? _inputText
+            : BindConverter.FormatValue(Value, CultureInfo.CurrentCulture)?.ToString() ?? string.Empty;
         set
         {
-            if (BindConverter.TryConvertTo<T>(value, CultureInfo.InvariantCulture, out T? parsedValue))
+            if (TryParse(value, out T parsedValue))
             {
                 Value = parsedValue;
                 ValueChanged.InvokeAsync(Value);
@@ -48,9 +54,17 @@ public partial class NumberTextFieldComponent<T> : ComponentBase
 
     public Task OnValueChanged([NotNull] ChangeEventArgs changeEventArgs)
     {
-        CurrentValueAsString = changeEventArgs.Value?.ToString() ?? "0";
+        string input = changeEventArgs.Value?.ToString() ?? string.Empty;
+        bool isValid = TryParse(input, out T parsedValue);
+        if (isValid)
+        {
+            Value = parsedValue;
+        }
 
-        return ValueChanged.InvokeAsync(Value);
+        _inputText = input;
+        _inputValue = Value;
+
+        return isValid ? ValueChanged.InvokeAsync(Value) : Task.CompletedTask;
     }
 
     public void Disable()
@@ -63,5 +77,43 @@ public partial class NumberTextFieldComponent<T> : ComponentBase
     {
         IsDisabled = false;
         InvokeAsync(StateHasChanged);
+    }
+
+    private static bool TryParse(string? input, out T value)
+    {
+        if (string.IsNullOrWhiteSpace(input))
+        {
+            value = default!;
+            return true;
+        }
+
+        if (HasValidGrouping(input) &&
+            BindConverter.TryConvertTo(input, CultureInfo.CurrentCulture, out T? parsedValue))
+        {
+            value = parsedValue!;
+            return true;
+        }
+
+        value = default!;
+        return false;
+    }
+
+    /// <summary>
+    /// .NET ignores where group separators appear, so "1,5" would parse as 15. Only accept a separator that
+    /// is followed by a complete group, as in "1,500".
+    /// </summary>
+    private static bool HasValidGrouping(string input)
+    {
+        NumberFormatInfo format = CultureInfo.CurrentCulture.NumberFormat;
+        string integerPart = input.Trim().Split(format.NumberDecimalSeparator)[0];
+        int lastSeparator = integerPart.LastIndexOf(format.NumberGroupSeparator, StringComparison.Ordinal);
+
+        return lastSeparator < 0 ||
+            integerPart.Length - lastSeparator - format.NumberGroupSeparator.Length == format.NumberGroupSizes[0];
+    }
+
+    private void OnInputCommitted()
+    {
+        _inputText = null;
     }
 }

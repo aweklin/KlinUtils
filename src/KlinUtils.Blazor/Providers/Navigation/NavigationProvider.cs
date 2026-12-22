@@ -10,7 +10,7 @@ internal sealed class NavigationProvider(
     private readonly IJSRuntime _jSRuntime =
         jSRuntime ?? throw new ArgumentNullException(nameof(jSRuntime));
 
-    public NavigationManager NavigationManager =>
+    public NavigationManager NavigationManager { get; } =
         navigationManager ?? throw new ArgumentNullException(nameof(navigationManager));
 
     public string BaseUrl => NavigationManager.BaseUri;

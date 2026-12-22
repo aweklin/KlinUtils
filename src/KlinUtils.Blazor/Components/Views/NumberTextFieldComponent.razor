@@ -1,8 +1,9 @@
 ﻿@typeparam T
 
 <input placeholder="@Placeholder"
-       @bind-value="@Value"
+       value="@CurrentValueAsString"
        @oninput="@OnValueChanged"
+       @onchange="@OnInputCommitted"
        class="@CssClass"
        required="@IsRequired"
        disabled="@IsDisabled"

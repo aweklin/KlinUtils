@@ -1,8 +1,8 @@
 @typeparam T
 
 <select
-    @bind="Value"
-    @bind:event="onchange"
+    @bind:get="SelectedOption"
+    @bind:set="SetSelectedOption"
     class="@CssClass"
     required="@IsRequired"
     disabled="@IsDisabled">
@@ -12,7 +12,7 @@
     }
     else if(!string.IsNullOrWhiteSpace(Placeholder))
     {
-        <option value="@DefaultValue">@Placeholder</option>
+        <option value="@PlaceholderValue">@Placeholder</option>
     }
     @foreach(SelectItem item in Items)
     {

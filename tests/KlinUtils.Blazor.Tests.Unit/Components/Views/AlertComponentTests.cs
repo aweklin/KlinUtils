@@ -7,7 +7,7 @@ using KlinUtils.Common.Enums;
 
 namespace KlinUtils.Blazor.Tests.Unit.Components.Views;
 
-public class AlertComponentTests : TestContext
+public class AlertComponentTests : BunitContext
 {
     [Fact]
     public void SetType_ShouldUpdateTypeProperty()
@@ -78,7 +78,7 @@ public class AlertComponentTests : TestContext
         string message = "This is an info alert";
 
         // Act
-        IRenderedComponent<AlertComponent> cut = RenderComponent<AlertComponent>(parameters => parameters
+        IRenderedComponent<AlertComponent> cut = Render<AlertComponent>(parameters => parameters
             .Add(p => p.Type, AlertType.Info)
             .Add(p => p.Message, message)
             .Add(p => p.Data, []));
@@ -98,7 +98,7 @@ public class AlertComponentTests : TestContext
         IEnumerable<string> data = ["Point A", "Point B"];
 
         // Act
-        IRenderedComponent<AlertComponent> cut = RenderComponent<AlertComponent>(parameters => parameters
+        IRenderedComponent<AlertComponent> cut = Render<AlertComponent>(parameters => parameters
             .Add(p => p.Type, AlertType.Warning)
             .Add(p => p.Message, "Warning with bullets")
             .Add(p => p.Data, data));
@@ -119,7 +119,7 @@ public class AlertComponentTests : TestContext
     public void ShouldRenderEmptyClassWhenTypeIsNone()
     {
         // Act
-        IRenderedComponent<AlertComponent> cut = RenderComponent<AlertComponent>(parameters => parameters
+        IRenderedComponent<AlertComponent> cut = Render<AlertComponent>(parameters => parameters
             .Add(p => p.Type, AlertType.None)
             .Add(p => p.Message, "Neutral alert"));
 

@@ -13,10 +13,12 @@ public sealed partial class ModalDialogComponent : ComponentBase
     public void Show()
     {
         IsVisible = true;
+        InvokeAsync(StateHasChanged);
     }
 
     public void Hide()
     {
         IsVisible = false;
+        InvokeAsync(StateHasChanged);
     }
 }

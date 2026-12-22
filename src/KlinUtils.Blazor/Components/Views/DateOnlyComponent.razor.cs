@@ -45,7 +45,13 @@ public sealed partial class DateOnlyComponent : ComponentBase
   public Task OnValueChanged(ChangeEventArgs changeEventArgs)
   {
     string input = changeEventArgs?.Value?.ToString() ?? string.Empty;
-    if (!DateOnly.TryParse(input, out DateOnly date))
+    if (changeEventArgs?.Value is string { Length: 0 })
+    {
+      return SetValue(default);
+    }
+
+    // Browsers always submit yyyy-MM-dd, whatever the user's culture or calendar.
+    if (!DateOnly.TryParse(input, CultureInfo.InvariantCulture, out DateOnly date))
     {
       return Task.CompletedTask;
     }
@@ -63,5 +69,10 @@ public sealed partial class DateOnlyComponent : ComponentBase
   {
     IsDisabled = false;
     InvokeAsync(StateHasChanged);
+  }
+
+  private Task SetFromInput(string? input)
+  {
+    return OnValueChanged(new ChangeEventArgs { Value = input });
   }
 }
