@@ -1,8 +1,14 @@
+using System.Diagnostics.CodeAnalysis;
+
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 
 namespace KlinUtils.Blazor.Providers.Navigation;
 
+[SuppressMessage(
+    "Usage",
+    "BL0016:JS interop calls should be guarded",
+    Justification = "Interop failures are deliberately passed on, so the caller decides how to handle them.")]
 internal sealed class NavigationProvider(
     NavigationManager navigationManager,
     IJSRuntime jSRuntime) : INavigationProvider
