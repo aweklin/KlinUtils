@@ -1,7 +1,7 @@
 name: "Deploy to NuGet"
 
 # Publishes KlinUtils.Common and KlinUtils.Blazor with the versions set in their project files.
-# Runs when a version tag such as v0.1.0 is pushed, or by hand from the Actions tab.
+# Runs when a version tag such as v0.1.1 is pushed, or by hand from the Actions tab.
 #
 # Authentication uses NuGet trusted publishing, so there is no long-lived API key to store. It needs:
 #   - a trusted publishing policy on nuget.org for this repository and the workflow file "nuget.yml"
@@ -36,7 +36,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
 
       - name: Check that the tag matches the package version
         if: github.ref_type == 'tag'

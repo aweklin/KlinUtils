@@ -1,9 +1,14 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 
 using Microsoft.JSInterop;
 
 namespace KlinUtils.Blazor.Providers.Storage;
 
+[SuppressMessage(
+    "Usage",
+    "BL0016:JS interop calls should be guarded",
+    Justification = "Interop failures are deliberately passed on, so the caller decides how to handle them.")]
 internal sealed class StorageProvider(
   IJSRuntime jsRuntime) : IStorageProvider
 {
