@@ -1,0 +1,25 @@
+@typeparam T
+@inherits InputComponentBase<T>
+@using KlinUtils.Blazor.Internal
+
+<fieldset @attributes="AdditionalAttributes" class="@CssClass" disabled="@IsDisabled" aria-invalid="@AriaInvalid">
+    @if (!string.IsNullOrWhiteSpace(Legend))
+    {
+        <legend class="mb-2 text-sm font-medium text-gray-700">@Legend</legend>
+    }
+    <div class="@(IsInline ? "flex flex-wrap gap-4" : "flex flex-col gap-2")">
+        @foreach (SelectItem item in Items)
+        {
+            <label class="inline-flex items-center gap-2 text-gray-800 @(IsDisabled ? "cursor-not-allowed opacity-50" : "cursor-pointer")">
+                <input type="radio"
+                       name="@_name"
+                       value="@item.Value"
+                       checked="@OptionConverter.Matches(Value, item.Value)"
+                       required="@IsRequired"
+                       class="h-4 w-4 accent-green-700"
+                       @onchange="() => SelectAsync(item)" />
+                <span>@item.Text</span>
+            </label>
+        }
+    </div>
+</fieldset>

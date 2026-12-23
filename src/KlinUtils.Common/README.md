@@ -14,7 +14,6 @@ Collection of common utilities enum, classes, etc
 - ✅ `Failure` and `ErrorInfo`: Domain-safe error modeling with first-class developer intent
 - ✅ `PasswordHelper`: Utilities for secure password hashing and strength validation
 - ✅ `GuidExtensions`: Base64-style GUID shortening and restoration
-- ✅ `NavigationProvider`: Injectable abstraction around Blazor's `NavigationManager`
 - ✅ `ExceptionExtensions`: Deep exception insight by peeling nested messages
 
 ---

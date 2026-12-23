@@ -1,0 +1,32 @@
+@using KlinUtils.Blazor.Internal
+
+<div class="relative inline-block text-left" @onkeydown="OnKeyDownAsync" @onkeydown:stopPropagation="_isOpen">
+    <button type="button"
+            @attributes="AdditionalAttributes"
+            @ref="_trigger"
+            class="@CssClass"
+            aria-haspopup="menu"
+            aria-expanded="@Aria.Bool(_isOpen)"
+            aria-controls="@(_isOpen ? _menuId : null)"
+            disabled="@IsDisabled"
+            @onclick="ToggleAsync">
+        @if (TriggerContent is not null)
+        {
+            @TriggerContent
+        }
+        else
+        {
+            <span>@Label</span>
+            <span class="ml-2 text-xs" aria-hidden="true">&#9662;</span>
+        }
+    </button>
+    @if (_isOpen)
+    {
+        <div class="fixed inset-0 z-40" aria-hidden="true" @onclick="Close"></div>
+        <div @ref="_menu" id="@_menuId" role="menu" aria-label="@Label" class="absolute z-50 min-w-48 rounded-md border border-gray-200 bg-white py-1 shadow-lg @OverlayStyles.Position(Placement) @MenuCssClass">
+            <CascadingValue Value="this" IsFixed="true">
+                @ChildContent
+            </CascadingValue>
+        </div>
+    }
+</div>

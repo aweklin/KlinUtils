@@ -1,0 +1,32 @@
+@if (IsVisible)
+{
+    <div class="relative z-50">
+        <div class="fixed inset-0 bg-gray-500/75" aria-hidden="true"></div>
+        <div class="fixed inset-0 overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4">
+                <FocusTrapComponent role="alertdialog"
+                                    aria-modal="true"
+                                    aria-labelledby="@_titleId"
+                                    aria-describedby="@_messageId"
+                                    CssClass="@CssClass"
+                                    OnEscape="CancelAsync">
+                    <h2 id="@_titleId" class="text-lg font-semibold text-gray-900">@Title</h2>
+                    <div id="@_messageId" class="mt-2 text-sm text-gray-600">
+                        @if (ChildContent is not null)
+                        {
+                            @ChildContent
+                        }
+                        else
+                        {
+                            @(_message ?? Message)
+                        }
+                    </div>
+                    <div class="mt-6 flex justify-end gap-3">
+                        <button type="button" class="cursor-pointer rounded-md border border-gray-300 bg-white px-4 py-2 text-sm text-gray-700 hover:bg-gray-50" @onclick="CancelAsync">@CancelLabel</button>
+                        <button type="button" class="cursor-pointer rounded-md px-4 py-2 text-sm text-white @(IsDestructive ? "bg-red-600 hover:bg-red-700" : "bg-green-700 hover:bg-green-800")" @onclick="ConfirmAsync">@ConfirmLabel</button>
+                    </div>
+                </FocusTrapComponent>
+            </div>
+        </div>
+    </div>
+}

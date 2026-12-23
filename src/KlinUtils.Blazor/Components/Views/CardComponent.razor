@@ -1,0 +1,25 @@
+<div @attributes="AdditionalAttributes" class="@CssClass">
+    @if (ImageUrl is not null)
+    {
+        <img src="@ImageUrl" alt="@ImageAlt" class="w-full object-cover" />
+    }
+    @if (HeaderContent is not null)
+    {
+        <div class="border-b border-gray-200 px-4 py-3">@HeaderContent</div>
+    }
+    else if (!string.IsNullOrWhiteSpace(Title))
+    {
+        <div class="border-b border-gray-200 px-4 py-3">
+            <h3 class="font-semibold text-gray-900">@Title</h3>
+            @if (!string.IsNullOrWhiteSpace(Subtitle))
+            {
+                <p class="text-sm text-gray-500">@Subtitle</p>
+            }
+        </div>
+    }
+    <div class="@BodyCssClass">@ChildContent</div>
+    @if (FooterContent is not null)
+    {
+        <div class="border-t border-gray-200 px-4 py-3">@FooterContent</div>
+    }
+</div>

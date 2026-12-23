@@ -1,0 +1,49 @@
+@typeparam T
+@inherits InputComponentBase<T>
+@using KlinUtils.Blazor.Internal
+
+<div class="relative" @onkeydown="OnKeyDownAsync" @onkeydown:stopPropagation="_isOpen">
+    <input type="text"
+           @attributes="AdditionalAttributes"
+           @ref="_input"
+           role="combobox"
+           autocomplete="off"
+           aria-autocomplete="list"
+           aria-expanded="@Aria.Bool(_isOpen)"
+           aria-controls="@(_isOpen ? _listId : null)"
+           aria-activedescendant="@(_isOpen && _activeIndex >= 0 ? OptionId(_activeIndex) : null)"
+           aria-invalid="@AriaInvalid"
+           placeholder="@Placeholder"
+           value="@(_query ?? _selectedText)"
+           class="@CssClass"
+           required="@IsRequired"
+           disabled="@IsDisabled"
+           @oninput="OnInputAsync"
+           @onclick="OpenAsync"
+           @onblur="OnBlurAsync" />
+    @if (_isOpen)
+    {
+        <ul id="@_listId" role="listbox" class="absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-md border border-gray-200 bg-white py-1 text-left text-sm shadow-lg" @onmousedown:preventDefault>
+            @if (_isSearching)
+            {
+                <li class="px-4 py-2 text-gray-500" role="presentation">@SearchingText</li>
+            }
+            else if (_matches.Count == 0)
+            {
+                <li class="px-4 py-2 text-gray-500" role="presentation">@NoMatchesText</li>
+            }
+            else
+            {
+                @for (int i = 0; i < _matches.Count; i++)
+                {
+                    SelectItem item = _matches[i];
+                    <li id="@OptionId(i)"
+                        role="option"
+                        aria-selected="@Aria.Bool(OptionConverter.Matches(Value, item.Value))"
+                        class="cursor-pointer px-4 py-2 text-gray-800 hover:bg-gray-100 @(i == _activeIndex ? "bg-gray-100" : string.Empty) @(OptionConverter.Matches(Value, item.Value) ? "font-semibold" : string.Empty)"
+                        @onclick="() => SelectAsync(item)">@item.Text</li>
+                }
+            }
+        </ul>
+    }
+</div>

@@ -1,0 +1,19 @@
+@inherits InputComponentBase<bool>
+@using KlinUtils.Blazor.Internal
+
+<label class="inline-flex items-center gap-3 @(IsDisabled ? "cursor-not-allowed opacity-50" : "cursor-pointer") @CssClass">
+    <button type="button"
+            @attributes="AdditionalAttributes"
+            role="switch"
+            aria-checked="@Aria.Bool(Value)"
+            aria-invalid="@AriaInvalid"
+            disabled="@IsDisabled"
+            class="relative inline-flex h-6 w-11 shrink-0 cursor-[inherit] items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 @(Value ? "bg-green-700" : "bg-gray-400")"
+            @onclick="() => SetValue(!Value)">
+        <span aria-hidden="true" class="inline-block h-5 w-5 rounded-full bg-white shadow transition-transform @(Value ? "translate-x-5.5" : "translate-x-0.5")"></span>
+    </button>
+    @if (!string.IsNullOrWhiteSpace(Label))
+    {
+        <span class="text-gray-800">@Label</span>
+    }
+</label>

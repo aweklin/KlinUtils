@@ -1,0 +1,82 @@
+@typeparam TItem
+@attribute [CascadingTypeParameter(nameof(TItem))]
+@using KlinUtils.Blazor.Internal
+
+<CascadingValue Value="this" IsFixed="true">
+    @Columns
+</CascadingValue>
+<DeferredContent>
+    <div class="@CssClass">
+        <table class="w-full text-left text-sm text-gray-700" aria-busy="@Aria.Bool(IsLoading)">
+            @if (!string.IsNullOrWhiteSpace(Caption))
+            {
+                <caption class="px-4 py-3 text-left font-semibold text-gray-900">@Caption</caption>
+            }
+            <thead class="border-b border-gray-200 bg-gray-50 text-gray-900">
+                <tr>
+                    @foreach (DataTableColumnComponent<TItem> column in VisibleColumns)
+                    {
+                        <th scope="col" class="px-4 py-3 font-semibold @column.CssClass" aria-sort="@AriaSort(column)">
+                            @if (column.CanSort)
+                            {
+                                <button type="button" class="inline-flex cursor-pointer items-center gap-1 font-semibold" @onclick="() => SortBy(column)">
+                                    @column.Title
+                                    <span aria-hidden="true">@SortIcon(column)</span>
+                                </button>
+                            }
+                            else
+                            {
+                                @column.Title
+                            }
+                        </th>
+                    }
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+                @if (IsLoading)
+                {
+                    <tr>
+                        <td colspan="@ColumnSpan" class="px-4 py-8 text-center">
+                            @if (LoadingContent is not null)
+                            {
+                                @LoadingContent
+                            }
+                            else
+                            {
+                                <SpinnerComponent ShowLabel="true" />
+                            }
+                        </td>
+                    </tr>
+                }
+                else if (Items.Count == 0)
+                {
+                    <tr>
+                        <td colspan="@ColumnSpan" class="px-4 py-8 text-center text-gray-500">@(EmptyContent ?? (@<text>@EmptyText</text>))</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (TItem item in GetVisibleItems())
+                    {
+                        <tr @key="item"
+                            class="@(OnRowClick.HasDelegate ? "cursor-pointer hover:bg-gray-50" : null)"
+                            tabindex="@(OnRowClick.HasDelegate ? 0 : null)"
+                            @onclick="() => OnRowClick.InvokeAsync(item)"
+                            @onkeydown="e => OnRowKeyDownAsync(e, item)">
+                            @foreach (DataTableColumnComponent<TItem> column in VisibleColumns)
+                            {
+                                <td class="px-4 py-3 @column.CssClass">@column.RenderCell(item)</td>
+                            }
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (PageSize > 0 && !IsLoading && Items.Count > PageSize)
+    {
+        <div class="mt-3 flex justify-end">
+            <PaginationComponent CurrentPage="CurrentPage" CurrentPageChanged="GoToPageAsync" TotalItems="Items.Count" PageSize="PageSize" />
+        </div>
+    }
+</DeferredContent>

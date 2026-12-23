@@ -1,0 +1,27 @@
+<nav aria-label="@AriaLabel" class="@CssClass">
+    <ol class="flex flex-wrap items-center gap-2">
+        @for (int i = 0; i < Items.Count; i++)
+        {
+            BreadcrumbItem item = Items[i];
+            bool isLast = i == Items.Count - 1;
+            <li class="flex items-center gap-2">
+                @if (isLast)
+                {
+                    <span aria-current="page" class="font-medium text-gray-900">@item.Text</span>
+                }
+                else
+                {
+                    @if (string.IsNullOrWhiteSpace(item.Href))
+                    {
+                        <span>@item.Text</span>
+                    }
+                    else
+                    {
+                        <a href="@item.Href" class="hover:text-gray-900 hover:underline">@item.Text</a>
+                    }
+                    <span aria-hidden="true">@Separator</span>
+                }
+            </li>
+        }
+    </ol>
+</nav>

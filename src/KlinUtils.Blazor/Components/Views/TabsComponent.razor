@@ -1,0 +1,17 @@
+@using KlinUtils.Blazor.Internal
+
+<div class="@CssClass">
+    <div @ref="_tabList" role="tablist" aria-label="@AriaLabel" class="flex gap-1 overflow-x-auto border-b border-gray-200" @onkeydown="OnKeyDownAsync">
+        <CascadingValue Value="this" IsFixed="true">
+            @ChildContent
+        </CascadingValue>
+    </div>
+    <DeferredContent>
+        @if (ActiveTab is { } active)
+        {
+            <div role="tabpanel" id="@active.PanelId" aria-labelledby="@active.TabId" tabindex="0" class="@PanelCssClass" @key="active">
+                @active.ChildContent
+            </div>
+        }
+    </DeferredContent>
+</div>

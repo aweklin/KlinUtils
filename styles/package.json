@@ -1,0 +1,12 @@
+{
+  "name": "klinutils-styles",
+  "private": true,
+  "description": "Builds src/KlinUtils.Blazor/wwwroot/klinutils.css from the classes used by the components.",
+  "scripts": {
+    "build": "tailwindcss --input klinutils.css --output ../src/KlinUtils.Blazor/wwwroot/klinutils.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

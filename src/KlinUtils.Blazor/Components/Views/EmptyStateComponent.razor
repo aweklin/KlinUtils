@@ -1,0 +1,15 @@
+<div class="@CssClass">
+    @if (IconContent is not null)
+    {
+        <div class="mb-3 text-gray-400" aria-hidden="true">@IconContent</div>
+    }
+    <p class="font-semibold text-gray-900">@Title</p>
+    @if (!string.IsNullOrWhiteSpace(Description))
+    {
+        <p class="mt-1 text-sm text-gray-500">@Description</p>
+    }
+    @if (ChildContent is not null)
+    {
+        <div class="mt-4">@ChildContent</div>
+    }
+</div>
