@@ -1,12 +1,26 @@
-name: "Deploy to Nuget"
+name: "Deploy to NuGet"
 
+# Publishes KlinUtils.Common and KlinUtils.Blazor with the versions set in their project files.
+# Runs when a version tag such as v0.1.0 is pushed, or by hand from the Actions tab.
+#
+# Authentication uses NuGet trusted publishing, so there is no long-lived API key to store. It needs:
+#   - a trusted publishing policy on nuget.org for this repository and the workflow file "nuget.yml"
+#   - a repository secret named NUGET_USER holding the nuget.org username (not the email address)
 on:
-  pull_request:
+  push:
     tags:
       - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # lets NuGet/login exchange a GitHub token for a short-lived API key
+
+concurrency:
+  group: nuget
+  cancel-in-progress: false
 
 env:
-  PROJECT_PATH: "src/KlinUtils/KlinUtils.csproj"
   PACKAGE_OUTPUT_DIRECTORY: ${{ github.workspace }}/output
   NUGET_URL: "https://api.nuget.org/v3/index.json"
 
@@ -16,27 +30,50 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
       - name: Checkout
-        uses: actions/setup-dotnet@v1
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 9.0.x
+          dotnet-version: 10.0.x
+
+      - name: Check that the tag matches the package version
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(dotnet msbuild src/KlinUtils.Blazor/KlinUtils.Blazor.csproj -getProperty:Version)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match KlinUtils.Blazor version $version"
+            exit 1
+          fi
 
       - name: Restore dependencies
-        run: dotnet restore ${{ env.PROJECT_PATH }}
+        run: dotnet restore
 
       - name: Build
-        run: dotnet build ${{ env.PROJECT_PATH }} --no-restore --configuration Release
+        run: dotnet build --no-restore --configuration Release
 
       - name: Test
-        run: dotnet test ${{ env.PROJECT_PATH }} --no-build --verbosity normal
+        run: dotnet test --no-build --configuration Release --verbosity normal
 
-      - name: Get version
-        id: version
-        uses: battila7/get-version-action@v2
+      # GeneratePackageOnBuild is switched off here because it conflicts with "dotnet pack".
+      - name: Pack
+        run: |
+          for project in KlinUtils.Common KlinUtils.Blazor; do
+            dotnet pack "src/$project/$project.csproj" --no-build --configuration Release \
+              -p:GeneratePackageOnBuild=false \
+              --include-symbols -p:SymbolPackageFormat=snupkg \
+              --output "$PACKAGE_OUTPUT_DIRECTORY"
+          done
 
-      - name: Pack project
-        run: dotnet pack ${{ env.PROJECT_PATH }} --no-restore --no-build --configuration Release --include-symbols -p:PackageVersion${{ steps.version.outputs.version-without-v }} --output ${{ env.PACKAGE_OUTPUT_DIRECTORY }}
+      - name: Get a short-lived NuGet API key
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
 
-      - name: Push package
-        run: dotnet nuget push ${{ env.PACKAGE_OUTPUT_DIRECTORY }}/*.nupkg -k ${{ secrets.NUGET_AUTH_TOKEN }} -s ${{ env.NUGET_URL }}
+      # --skip-duplicate lets a release go ahead when only one of the packages has a new version.
+      - name: Push packages
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push "$PACKAGE_OUTPUT_DIRECTORY/*.nupkg" --api-key "$NUGET_API_KEY" --source "$NUGET_URL" --skip-duplicate
