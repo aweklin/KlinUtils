@@ -1,0 +1,54 @@
+/* Points the colours of KlinUtils.Blazor at the brand in theme.css. You should rarely need to edit this file. */
+:root {
+    --color-white: var(--surface);
+    --color-black: var(--ink);
+    --color-gray-50: var(--sunken);
+    --color-gray-100: var(--sunken);
+    --color-gray-200: var(--line);
+    --color-gray-300: var(--line-strong);
+    --color-gray-400: var(--line-strong);
+    --color-gray-500: var(--ink-3);
+    --color-gray-600: var(--ink-3);
+    --color-gray-700: var(--ink-2);
+    --color-gray-800: var(--ink);
+    --color-gray-900: var(--ink);
+
+    /* The library uses these for focus, selection and its main buttons. */
+    --color-green-500: var(--brand);
+    --color-green-700: var(--brand);
+    --color-green-800: var(--brand-strong);
+    --color-purple-500: var(--brand);
+}
+
+/* White text and the parts that must stay light or dark in both themes. */
+.text-white { color: #fff; }
+.divide-y.rounded-md { background-color: var(--surface); }
+.bg-gray-900 { background-color: var(--tip); }
+.bg-gray-500\/75 { background-color: rgb(20 16 18 / .55); }
+button[role="switch"] > .bg-white { background-color: #fff; }
+
+/* Selected things. */
+.text-green-700 { color: var(--brand-text); }
+.bg-green-600.border-green-600 { background-color: var(--brand); border-color: var(--brand); }
+.border-dashed { --color-green-600: var(--brand); }
+.accent-green-700 { accent-color: var(--brand); }
+
+/* Success stays green, whatever the brand colour is. The first of each pair is an alert, the second a badge. */
+.text-green-700.bg-green-300, .text-green-800.bg-green-100 { color: #14532d; background-color: #cdeed7; }
+.text-blue-700.bg-blue-200, .text-blue-800.bg-blue-100 { color: #1e3a8a; background-color: #dbe7fd; }
+.text-orange-700.bg-orange-200, .text-orange-800.bg-orange-100 { color: #7c2d12; background-color: #fce4cd; }
+.text-red-700.bg-red-200, .text-red-800.bg-red-100 { color: #7f1d1d; background-color: #fbdcdc; }
+
+[data-theme="dark"] :is(.text-green-700.bg-green-300, .text-green-800.bg-green-100) { color: #a7e8bd; background-color: #173a25; }
+[data-theme="dark"] :is(.text-blue-700.bg-blue-200, .text-blue-800.bg-blue-100) { color: #b9d2fe; background-color: #1b2f57; }
+[data-theme="dark"] :is(.text-orange-700.bg-orange-200, .text-orange-800.bg-orange-100) { color: #fccf9f; background-color: #4a2a12; }
+[data-theme="dark"] :is(.text-red-700.bg-red-200, .text-red-800.bg-red-100) { color: #fcbcbc; background-color: #4f1d1f; }
+[data-theme="dark"] :is(.text-red-600, .text-red-700:not(.bg-red-200)) { color: #fca5a5; }
+
+/* Inputs have no border colour of their own, so they would take the text colour. */
+input.border, select.border, textarea.border { background-color: var(--surface); color: var(--ink); }
+input.border, select.border, textarea.border, button.border:not([class*="border-green"]) { border-color: var(--line-strong); }
+input.border::placeholder, textarea.border::placeholder { color: var(--ink-3); }
+:is(input, select, textarea).border:focus-visible { outline: 2px solid var(--brand); outline-offset: -1px; }
+:is(input, select, textarea).border:disabled { opacity: .6; cursor: not-allowed; }
+:is(input, select, textarea)[aria-invalid="true"], input.invalid { border-color: #d92d20; }

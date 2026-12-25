@@ -1,0 +1,13 @@
+<DropdownMenuComponent Label="Actions">
+    <DropdownMenuItemComponent Label="Edit" OnClick="() => _last = EditLabel" />
+    <DropdownMenuItemComponent Label="See all orders" Href="/orders" />
+    <DropdownMenuItemComponent Label="Archive" IsDisabled="true" />
+    <DropdownMenuItemComponent Label="Delete" IsDestructive="true" OnClick="() => _last = DeleteLabel" />
+</DropdownMenuComponent>
+<p>@_last</p>
+
+@code {
+    private const string EditLabel = "You chose Edit";
+    private const string DeleteLabel = "You chose Delete";
+    private string? _last;
+}

@@ -1,0 +1,18 @@
+<DataTableComponent TItem="City" Items="_cities" Caption="Cities" PageSize="3" OnRowClick="city => _chosen = city">
+    <Columns>
+        <DataTableColumnComponent Title="City" Field="city => city.Name" IsSortable="true" />
+        <DataTableColumnComponent Title="Orders" Field="city => city.Orders" Format="N0" IsSortable="true" CssClass="number" />
+        <DataTableColumnComponent Title="Delivery">
+            <BadgeComponent Label="@(context.IsSameDay ? "Same day" : "Next day")" Type="@(context.IsSameDay ? AlertType.Success : AlertType.Info)" />
+        </DataTableColumnComponent>
+    </Columns>
+</DataTableComponent>
+<p>@(_chosen is null ? "Choose a row" : $"You chose {_chosen.Name}")</p>
+
+@code {
+    private City? _chosen;
+    private readonly City[] _cities =
+        [new("Lagos", 1240, true), new("Abuja", 860, true), new("Kano", 415, false), new("Enugu", 230, false), new("Jos", 95, false)];
+
+    private sealed record City(string Name, int Orders, bool IsSameDay);
+}

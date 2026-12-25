@@ -1,0 +1,6 @@
+<CheckboxComponent Label="I accept the terms" @bind-IsChecked="_accepted" />
+<p><button type="button" class="btn" disabled="@(!_accepted)">Continue</button></p>
+
+@code {
+    private bool _accepted;
+}

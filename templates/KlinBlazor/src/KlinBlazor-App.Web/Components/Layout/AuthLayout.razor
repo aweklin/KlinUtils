@@ -1,0 +1,22 @@
+@inherits LayoutComponentBase
+
+<div class="auth">
+    <aside class="auth-art" aria-hidden="true">
+        <svg viewBox="0 0 600 800" preserveAspectRatio="xMinYMid slice">
+            <g fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".55">
+                <path d="M90 180H600M210 320H600M60 460H600M300 600H600M150 700H600" />
+            </g>
+            <g fill="#fff">
+                <circle cx="90" cy="180" r="13" />
+                <circle cx="210" cy="320" r="9" />
+                <circle cx="60" cy="460" r="22" />
+                <circle cx="300" cy="600" r="9" />
+                <circle cx="150" cy="700" r="13" />
+            </g>
+        </svg>
+    </aside>
+    <main class="auth-main">
+        <BrandLogo CssClass="auth-logo" />
+        @Body
+    </main>
+</div>

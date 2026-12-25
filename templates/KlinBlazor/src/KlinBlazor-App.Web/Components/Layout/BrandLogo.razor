@@ -1,0 +1,28 @@
+@* The Aweklin Systems logo, redrawn as a vector. "SYSTEMS" takes the text colour, so it stays readable on dark surfaces. *@
+<svg class="@CssClass" viewBox="90 70 1240 320" role="img" aria-label="@AppInfo.Company">
+    <g fill="var(--logo, #a2228d)">
+        <circle cx="131" cy="258" r="34" />
+        <path d="M131 258H690V270H131z" />
+        <path fill-rule="evenodd" d="M222 78H300L330 258H275L270 222H246L240 258H188zM261 126L250 196H270z" />
+        <path d="M322 78H376L388 186L402 78H462L476 186L490 78H548L524 258H452L434 160L416 258H346z" />
+        <path d="M562 78H658V112H614V150H652V182H614V224H660V258H562z" />
+        <path d="M682 78H738V146L764 78H820L788 164L824 258H766L738 180V258H682z" />
+        <path d="M832 78H888V222H922V258H832z" />
+        <path d="M942 78H1000V258H942z" />
+        <path d="M1020 78H1072L1104 160V78H1150V258H1104L1066 170V258H1020z" />
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="20">
+        <path d="M549 246C530 238 480 236 480 270C480 306 552 296 552 338C552 376 492 374 464 362" />
+        <path d="M574 236L632 316V380M632 316L692 236" />
+        <path d="M800 246C781 238 731 236 731 270C731 306 803 296 803 338C803 376 743 374 715 362" />
+        <path d="M832 242H946M889 242V380" />
+        <path d="M1056 242H982V370H1058M982 302H1050" />
+        <path d="M1090 380L1102 242L1144 330L1184 242L1198 380" />
+        <path d="M1310 246C1291 238 1241 236 1241 270C1241 306 1313 296 1313 338C1313 376 1253 374 1225 362" />
+    </g>
+</svg>
+
+@code {
+    [Parameter]
+    public string CssClass { get; set; } = "brand-logo";
+}

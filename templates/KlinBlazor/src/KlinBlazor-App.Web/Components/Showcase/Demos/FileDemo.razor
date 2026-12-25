@@ -1,0 +1,8 @@
+<FormFieldComponent Label="Contract">
+    <FileComponent @bind-SelectedFile="_file" />
+</FormFieldComponent>
+<p>@(_file is null ? "No file chosen" : $"{_file.Name}, {_file.Size} bytes")</p>
+
+@code {
+    private IBrowserFile _file = null!;
+}

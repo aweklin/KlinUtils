@@ -1,0 +1,8 @@
+<FormFieldComponent Label="Delivery date">
+    <DateOnlyComponent @bind-Value="_date" />
+</FormFieldComponent>
+<p>@_date.ToString("D", CultureInfo.CurrentCulture)</p>
+
+@code {
+    private DateOnly _date = DateOnly.FromDateTime(DateTime.Today);
+}

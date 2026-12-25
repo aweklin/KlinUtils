@@ -1,0 +1,10 @@
+<div class="actions">
+    <code>INV-0007</code>
+    <CopyButtonComponent Text="INV-0007" Label="Copy number" OnCopied="copied => _message = copied ? null : UseHttps" />
+</div>
+<p>@_message</p>
+
+@code {
+    private const string UseHttps = "The browser refused. Copying needs HTTPS or localhost.";
+    private string? _message;
+}

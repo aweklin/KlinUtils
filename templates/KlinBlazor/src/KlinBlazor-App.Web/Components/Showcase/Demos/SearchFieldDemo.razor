@@ -1,0 +1,12 @@
+<SearchFieldComponent Placeholder="Search cities" @bind-Value="_text" />
+<ul>
+    @foreach (string city in _cities.Where(city => city.Contains(_text, StringComparison.OrdinalIgnoreCase)))
+    {
+        <li>@city</li>
+    }
+</ul>
+
+@code {
+    private string _text = string.Empty;
+    private readonly string[] _cities = ["Abuja", "Enugu", "Ibadan", "Kano", "Lagos"];
+}

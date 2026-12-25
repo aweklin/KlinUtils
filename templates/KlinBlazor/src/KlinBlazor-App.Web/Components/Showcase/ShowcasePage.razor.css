@@ -1,0 +1,6 @@
+.group { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+.group ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem 2rem; }
+.group li { display: grid; align-content: start; justify-items: start; }
+.group a { font-weight: 600; }
+.group span { color: var(--ink-3); font-size: .875rem; }
+@media (max-width: 52rem) { .group { grid-template-columns: minmax(0, 1fr); } }

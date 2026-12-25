@@ -1,0 +1,39 @@
+@page "/settings"
+
+<PageHeader Title="Settings" />
+
+<div class="narrow">
+    <TabsComponent AriaLabel="Settings" @bind-ActiveKey="_tab">
+        <TabComponent Key="appearance" Title="Appearance">
+            <section class="panel">
+                <RadioGroupComponent T="string" Legend="Theme" Items="_themes" Value="@_theme" ValueChanged="SetThemeAsync" />
+                <p class="muted hint">This browser remembers your choice.</p>
+            </section>
+        </TabComponent>
+        <TabComponent Key="notifications" Title="Notifications">
+            <section class="panel">
+                <div class="switches">
+                    <SwitchComponent Label="New orders" @bind-Value="_notifications.NewOrders" />
+                    <SwitchComponent Label="Late payments" @bind-Value="_notifications.LatePayments" />
+                    <SwitchComponent Label="Weekly summary" @bind-Value="_notifications.WeeklySummary" />
+                </div>
+                <FormFieldComponent Label="Send the summary at"><TimeOnlyComponent StepSeconds="900" IsDisabled="!_notifications.WeeklySummary" @bind-Value="_notifications.SendAt" /></FormFieldComponent>
+                <div class="actions">
+                    <button type="button" class="btn btn-primary" @onclick="SaveNotificationsAsync">Save notifications</button>
+                    <span class="muted">Kept until you close this tab. Save them to your own database instead.</span>
+                </div>
+            </section>
+        </TabComponent>
+        <TabComponent Key="account" Title="Account">
+            <section class="panel">
+                <AuthorizeView>
+                    <dl class="details">
+                        <dt>Name</dt><dd>@context.User.Identity?.Name</dd>
+                        <dt>Email</dt><dd>@context.User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value</dd>
+                        <dt>Role</dt><dd>@context.User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</dd>
+                    </dl>
+                </AuthorizeView>
+            </section>
+        </TabComponent>
+    </TabsComponent>
+</div>

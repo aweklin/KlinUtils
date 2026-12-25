@@ -1,0 +1,14 @@
+<FormFieldComponent Label="Username" IsRequired="true" HelpText="Shown on your invoices" Error="@_error">
+    <TextFieldComponent Value="@_name" ValueChanged="Check" />
+</FormFieldComponent>
+
+@code {
+    private string _name = "ada";
+    private string? _error;
+
+    private void Check(string name)
+    {
+        _name = name;
+        _error = name.Contains(' ', StringComparison.Ordinal) ? "Leave out the spaces." : null;
+    }
+}

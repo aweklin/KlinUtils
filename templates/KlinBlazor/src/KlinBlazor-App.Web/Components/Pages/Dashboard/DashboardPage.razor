@@ -1,0 +1,45 @@
+@page "/"
+
+<PageHeader Title="Dashboard" Description="How the business is doing this month.">
+    <Actions><a class="btn btn-primary" href="/orders/new"><Icon Name="plus" Size="18" />Create an order</a></Actions>
+</PageHeader>
+
+@if (ViewModel.IsLoading)
+{
+    <div class="panel"><SkeletonComponent Lines="6" /></div>
+}
+else
+{
+    <div class="stack">
+        <section class="stats" aria-label="This month">
+            <StatTile Label="Revenue this month" Value="@Format.ShortMoney(ViewModel.RevenueThisMonth)" Note="@ViewModel.RevenueNote" />
+            <StatTile Label="Orders this month" Value="@ViewModel.OrdersThisMonth.ToString("N0", CultureInfo.CurrentCulture)" Note="Cancelled orders are left out" />
+            <StatTile Label="Waiting to ship" Value="@ViewModel.WaitingToShip.ToString("N0", CultureInfo.CurrentCulture)" Note="Across all customers" />
+            <StatTile Label="Active customers" Value="@ViewModel.ActiveCustomers.ToString("N0", CultureInfo.CurrentCulture)" Note="@($"Out of {ViewModel.TotalCustomers}")" />
+        </section>
+
+        <div class="columns-wide">
+            <section class="panel">
+                <h2>Revenue by month</h2>
+                <ColumnChart Title="Revenue by month" Items="ViewModel.RevenueByMonth" TickFormat="Format.ShortMoney" />
+            </section>
+            <section class="panel">
+                <h2>Revenue by product</h2>
+                <BarList Title="Revenue by product in the last 12 months" Items="ViewModel.RevenueByProduct" />
+            </section>
+        </div>
+
+        <section>
+            <DataTableComponent TItem="Order" Items="ViewModel.RecentOrders" Caption="Latest orders">
+                <Columns>
+                    <DataTableColumnComponent Title="Order" Field="order => order.Number" />
+                    <DataTableColumnComponent Title="Customer"><a href="/customers/@context.CustomerId">@context.CustomerName</a></DataTableColumnComponent>
+                    <DataTableColumnComponent Title="Date">@Format.Date(context.Date)</DataTableColumnComponent>
+                    <DataTableColumnComponent Title="Status"><BadgeComponent Label="@context.Status.ToString()" Type="Format.Tone(context.Status)" /></DataTableColumnComponent>
+                    <DataTableColumnComponent Title="Total" CssClass="number">@Format.Money(context.Total)</DataTableColumnComponent>
+                </Columns>
+            </DataTableComponent>
+            <p class="row-end"><a href="/orders">See all orders</a></p>
+        </section>
+    </div>
+}

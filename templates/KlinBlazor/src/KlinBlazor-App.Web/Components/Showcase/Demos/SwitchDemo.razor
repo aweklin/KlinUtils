@@ -1,0 +1,6 @@
+<SwitchComponent Label="Email notifications" @bind-Value="_isOn" />
+<p>Notifications are @(_isOn ? "on" : "off").</p>
+
+@code {
+    private bool _isOn = true;
+}

@@ -1,0 +1,15 @@
+<button type="button" class="btn" @onclick="() => _dialog?.Show()">Open the dialog</button>
+
+<ModalDialogComponent @ref="_dialog">
+    <ModalContent>
+        <FocusTrapComponent OnEscape="() => _dialog?.Hide()">
+            <h2 id="modal-title">Welcome</h2>
+            <p>Any content can go here. The focus trap adds the Escape key and keeps the keyboard inside.</p>
+            <div class="row-end"><button type="button" class="btn btn-primary" @onclick="() => _dialog?.Hide()">Close</button></div>
+        </FocusTrapComponent>
+    </ModalContent>
+</ModalDialogComponent>
+
+@code {
+    private ModalDialogComponent? _dialog;
+}

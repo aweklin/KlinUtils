@@ -1,0 +1,26 @@
+@inject BrowserScripts Scripts
+
+<AuthorizeView>
+    <DropdownMenuComponent Label="Your account" Placement="OverlayPlacement.BottomEnd" CssClass="user-button">
+        <TriggerContent>
+            <AvatarComponent Name="@context.User.Identity?.Name" Size="ComponentSize.Small" />
+            <span class="user-name">@context.User.Identity?.Name</span>
+            <Icon Name="chevron" Size="16" />
+        </TriggerContent>
+        <ChildContent>
+            <DropdownMenuItemComponent Label="Settings" Href="/settings" />
+            <DropdownMenuItemComponent Label="Help" Href="/help" />
+            <DropdownMenuItemComponent Label="Sign out" OnClick="SignOutAsync" />
+        </ChildContent>
+    </DropdownMenuComponent>
+    <form id="sign-out-form" method="post" action="/auth/logout" hidden>
+        <AntiforgeryToken />
+    </form>
+</AuthorizeView>
+
+@code {
+    private async Task SignOutAsync()
+    {
+        await Scripts.SubmitFormAsync("sign-out-form");
+    }
+}

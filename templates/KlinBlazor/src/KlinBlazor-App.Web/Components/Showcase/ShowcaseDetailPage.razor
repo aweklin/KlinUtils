@@ -1,0 +1,58 @@
+@page "/components/{Slug}"
+@attribute [Authorize]
+
+@if (Entry is null)
+{
+    <EmptyStateComponent Title="There is no component with this name">
+        <ChildContent><a class="btn" href="/components">See all components</a></ChildContent>
+    </EmptyStateComponent>
+}
+else
+{
+    <PageHeader Title="@Entry.Name" Description="@Entry.Summary" Trail="_trail">
+        <Actions><a class="btn" href="@Entry.GuideUrl" target="_blank" rel="noopener">Every parameter, on GitHub</a></Actions>
+    </PageHeader>
+
+    <div class="stack">
+        @foreach (ShowcaseDemo demo in Entry.Demos)
+        {
+            <section @key="demo" class="demo" aria-label="@(demo.Title ?? Entry.Name)">
+                @if (demo.Title is not null)
+                {
+                    <h2>@demo.Title</h2>
+                }
+                <div class="live"><DynamicComponent Type="demo.Component" /></div>
+                <div class="source">
+                    <div class="copy"><CopyButtonComponent Text="@demo.Source" Label="Copy code" /></div>
+                    <pre tabindex="0"><code>@demo.Source</code></pre>
+                </div>
+            </section>
+        }
+    </div>
+
+    <nav class="row-end" aria-label="Other components">
+        <span>@if (Previous is not null) { <a href="/components/@Previous.Slug">Previous: @Previous.Name</a> }</span>
+        <span>@if (Next is not null) { <a href="/components/@Next.Slug">Next: @Next.Name</a> }</span>
+    </nav>
+}
+
+@code {
+    private readonly BreadcrumbItem[] _trail = [new("Components", "/components")];
+
+    [Parameter]
+    public string Slug { get; set; } = string.Empty;
+
+    private ShowcaseEntry? Entry { get; set; }
+
+    private ShowcaseEntry? Previous { get; set; }
+
+    private ShowcaseEntry? Next { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        Entry = ShowcaseCatalog.Find(Slug);
+        int index = Entry is null ? -1 : ShowcaseCatalog.Entries.ToList().IndexOf(Entry);
+        Previous = ShowcaseCatalog.Entries.ElementAtOrDefault(index - 1);
+        Next = index < 0 ? null : ShowcaseCatalog.Entries.ElementAtOrDefault(index + 1);
+    }
+}

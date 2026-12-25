@@ -1,0 +1,8 @@
+<AlertComponent Type="AlertType.Success" Message="The customer was saved." />
+<AlertComponent Type="AlertType.Info" Message="Prices change on Monday." />
+<AlertComponent Type="AlertType.Warning" Message="This customer is close to their credit limit." />
+<AlertComponent Type="AlertType.Error" Message="Please fix these problems:" Data="_errors" />
+
+@code {
+    private readonly string[] _errors = ["Name is required", "Email is not valid"];
+}

@@ -1,0 +1,63 @@
+@page "/customers/new"
+@page "/customers/{Id:int}/edit"
+
+<PageHeader Title="@(Id is null ? "Add a customer" : "Edit customer")" Trail="_trail" />
+
+@if (ViewModel.IsLoading)
+{
+    <div class="panel narrow"><SkeletonComponent Lines="8" /></div>
+}
+else if (ViewModel.Form is null)
+{
+    <CustomerNotFound />
+}
+else
+{
+    <div class="panel narrow">
+        @if (ViewModel.HasError)
+        {
+            <div role="alert"><AlertComponent Type="ViewModel.AlertType" Message="@ViewModel.Message" Data="ViewModel.ErrorData" /></div>
+        }
+        <EditForm Model="ViewModel.Form" OnValidSubmit="SaveAsync">
+            <DataAnnotationsValidator />
+            <div class="fields">
+                <div class="wide">
+                    <FormFieldComponent Label="Name" IsRequired="true"><TextFieldComponent MaxLength="100" @bind-Value="ViewModel.Form.Name" /></FormFieldComponent>
+                    <ValidationMessage For="() => ViewModel.Form.Name" />
+                </div>
+                <div>
+                    <FormFieldComponent Label="Email" IsRequired="true"><TextFieldComponent Type="email" @bind-Value="ViewModel.Form.Email" /></FormFieldComponent>
+                    <ValidationMessage For="() => ViewModel.Form.Email" />
+                </div>
+                <FormFieldComponent Label="Phone"><TextFieldComponent Type="tel" @bind-Value="ViewModel.Form.Phone" /></FormFieldComponent>
+                <div>
+                    <FormFieldComponent Label="City" For="city" IsRequired="true">
+                        <AutocompleteComponent T="string" id="city" Items="_cities" Placeholder="Type a city" @bind-Value="ViewModel.Form.City" />
+                    </FormFieldComponent>
+                    <ValidationMessage For="() => ViewModel.Form.City" />
+                </div>
+                <FormFieldComponent Label="Customer since"><DateOnlyComponent @bind-Value="ViewModel.Form.Since" /></FormFieldComponent>
+                <div>
+                    <FormFieldComponent Label="Credit limit"><NumberTextFieldComponent T="decimal" @bind-Value="ViewModel.Form.CreditLimit" /></FormFieldComponent>
+                    <ValidationMessage For="() => ViewModel.Form.CreditLimit" />
+                </div>
+                <FormFieldComponent Label="Interests" For="interests">
+                    <MultiSelectComponent T="string" id="interests" Items="_interests" @bind-Value="ViewModel.Form.Interests" />
+                </FormFieldComponent>
+                <div class="field-group"><RadioGroupComponent T="CustomerStatus" Legend="Status" IsInline="true" Items="_statuses" @bind-Value="ViewModel.Form.Status" /></div>
+                <div class="field-group">
+                    <span class="field-label" aria-hidden="true">Satisfaction</span>
+                    <RatingComponent Label="Satisfaction" @bind-Value="ViewModel.Form.Satisfaction" />
+                </div>
+                <div class="wide">
+                    <FormFieldComponent Label="Notes"><TextAreaComponent Rows="4" @bind-Value="ViewModel.Form.Notes" /></FormFieldComponent>
+                    <ValidationMessage For="() => ViewModel.Form.Notes" />
+                </div>
+            </div>
+            <div class="actions">
+                <ButtonComponent Type="submit" Label="Save customer" CssClass="btn btn-primary" />
+                <a class="btn" href="@(Id is null ? "/customers" : $"/customers/{Id}")">Cancel</a>
+            </div>
+        </EditForm>
+    </div>
+}

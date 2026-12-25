@@ -1,0 +1,13 @@
+<div class="actions">
+    @foreach (CurrentComponentState state in Enum.GetValues<CurrentComponentState>())
+    {
+        <button type="button" class="btn" aria-pressed="@(_state == state ? "true" : "false")" @onclick="() => _state = state">@state</button>
+    }
+</div>
+<ContainerComponent State="_state" Error="Could not load the page.">
+    <Content><p>Welcome home!</p></Content>
+</ContainerComponent>
+
+@code {
+    private CurrentComponentState _state = CurrentComponentState.Loading;
+}

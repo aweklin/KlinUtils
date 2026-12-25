@@ -1,0 +1,7 @@
+<FormFieldComponent Label="Notes" HelpText="@($"{200 - _notes.Length} characters left")">
+    <TextAreaComponent Rows="4" Placeholder="Tell us more" @bind-Value="_notes" />
+</FormFieldComponent>
+
+@code {
+    private string _notes = string.Empty;
+}

@@ -1,0 +1,18 @@
+@inject ICustomerService Customers
+
+<FormFieldComponent Label="Customer" For="demo-customer">
+    <AutocompleteComponent T="int" id="demo-customer" SearchProvider="FindAsync" Placeholder="Try: farms" @bind-Value="_customerId" />
+</FormFieldComponent>
+
+@code {
+    private int _customerId;
+
+    private async Task<IEnumerable<SelectItem>> FindAsync(string text, CancellationToken cancellationToken)
+    {
+        await Task.Delay(400, cancellationToken); // Stands in for a slow server.
+        IReadOnlyList<Customer> all = await Customers.GetAllAsync(cancellationToken);
+        return all
+            .Where(customer => customer.Name.Contains(text, StringComparison.OrdinalIgnoreCase))
+            .Select(customer => new SelectItem(customer.Id.ToString(CultureInfo.InvariantCulture), customer.Name));
+    }
+}

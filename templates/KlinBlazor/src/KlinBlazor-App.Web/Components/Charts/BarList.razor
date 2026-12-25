@@ -1,0 +1,25 @@
+@* Compares a few named amounts. Each bar carries its own number, so there is no axis to read. *@
+<dl class="bar-list" aria-label="@Title">
+    @foreach (BarChartItem item in Items)
+    {
+        <div>
+            <dt>@item.Label</dt>
+            <dd>@item.Text</dd>
+            <div class="track" aria-hidden="true"><div class="fill" style="width: @Percent(item.Value)"></div></div>
+        </div>
+    }
+</dl>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<BarChartItem> Items { get; set; } = [];
+
+    private string Percent(decimal value)
+    {
+        decimal highest = Items.Max(item => item.Value);
+        return (highest == 0 ? 0 : value / highest * 100).ToString("0.##", CultureInfo.InvariantCulture) + "%";
+    }
+}

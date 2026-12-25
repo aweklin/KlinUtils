@@ -1,0 +1,19 @@
+<DataTableComponent TItem="OrderLine" Items="Lines" EmptyText="No products yet.">
+    <Columns>
+        <DataTableColumnComponent Title="Product" Field="line => line.Product" />
+        <DataTableColumnComponent Title="Quantity" Field="line => line.Quantity" CssClass="number" />
+        <DataTableColumnComponent Title="Amount" CssClass="number">@Format.Money(context.Total)</DataTableColumnComponent>
+        <DataTableColumnComponent IsVisible="OnRemove.HasDelegate" CssClass="number">
+            <button type="button" class="link-button" @onclick="() => OnRemove.InvokeAsync(context)">Remove<span class="sr-only"> @context.Product</span></button>
+        </DataTableColumnComponent>
+    </Columns>
+</DataTableComponent>
+<p class="row-end"><span>Total</span><strong>@Format.Money(Lines.Sum(line => line.Total))</strong></p>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<OrderLine> Lines { get; set; } = [];
+
+    [Parameter]
+    public EventCallback<OrderLine> OnRemove { get; set; }
+}

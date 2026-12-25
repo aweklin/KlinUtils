@@ -1,0 +1,8 @@
+<div class="actions">
+    @foreach (TooltipPlacement placement in Enum.GetValues<TooltipPlacement>())
+    {
+        <TooltipComponent Text="Saves without closing" Placement="placement">
+            <button type="button" class="btn">@placement</button>
+        </TooltipComponent>
+    }
+</div>

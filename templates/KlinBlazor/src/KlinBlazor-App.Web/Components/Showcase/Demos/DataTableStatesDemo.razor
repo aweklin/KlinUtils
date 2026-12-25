@@ -1,0 +1,11 @@
+<div class="actions">
+    <button type="button" class="btn" @onclick="() => _isLoading = !_isLoading">@(_isLoading ? "Finish loading" : "Load again")</button>
+</div>
+<DataTableComponent TItem="string" Items="[]" IsLoading="_isLoading">
+    <Columns><DataTableColumnComponent Title="Customer" /></Columns>
+    <EmptyContent><EmptyStateComponent Title="No customers yet" /></EmptyContent>
+</DataTableComponent>
+
+@code {
+    private bool _isLoading = true;
+}

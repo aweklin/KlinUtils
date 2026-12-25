@@ -1,0 +1,53 @@
+/* The brand, in one place. Change these values to restyle the whole app, the library's components included. */
+:root {
+    color-scheme: light;
+
+    --brand: #a2228d;          /* Buttons, selected items and other fills behind white text */
+    --brand-strong: #821a71;   /* The same, under the pointer */
+    --brand-text: #96207f;     /* Links and brand-coloured text */
+    --brand-soft: #f8ebf5;     /* Selected rows and quiet highlights */
+    --logo: #a2228d;
+
+    --ink: #221e1f;            /* Headings */
+    --ink-2: #494244;          /* Body text */
+    --ink-3: #6e6568;          /* Secondary text */
+    --page: #f6f4f5;           /* Behind everything */
+    --surface: #fff;           /* Cards, tables and menus */
+    --sunken: #f1eef0;         /* Table headings and hovered items */
+    --line: #e2dcdf;           /* Dividers */
+    --line-strong: #928789;    /* Borders of inputs and buttons */
+
+    --chart: #a2228d;
+    --chart-strong: #6d165f;
+    --tip: #221e1f;            /* Tooltips, always behind white text */
+
+    --radius: .375rem;
+    --shadow: 0 .5rem 1.5rem rgb(34 30 31 / .14);
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --brand: #b5359f;
+    --brand-strong: #c94fb4;
+    --brand-text: #ec94dc;
+    --brand-soft: #3b2036;
+    --logo: #d95cc4;
+
+    --ink: #f5f0f2;
+    --ink-2: #d5cccf;
+    --ink-3: #a89da1;
+    --page: #161314;
+    --surface: #201c1d;
+    --sunken: #2a2526;
+    --line: #3a3335;
+    --line-strong: #7b7074;
+
+    --chart: #cf57ba;
+    --chart-strong: #ec94dc;
+    --tip: #4a4245;
+
+    --shadow: 0 .5rem 1.5rem rgb(0 0 0 / .5);
+}

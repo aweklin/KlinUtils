@@ -1,0 +1,35 @@
+@page "/components"
+@attribute [Authorize]
+
+<PageHeader Title="Components" Description="Every part of KlinUtils.Blazor, working, with the code behind it." />
+
+<div class="toolbar">
+    <div class="grow"><SearchFieldComponent Placeholder="Find a component" @bind-Value="_text" /></div>
+</div>
+
+@if (!Matches.Any())
+{
+    <EmptyStateComponent Title="No component matches" Description="Try what it does instead, such as date or message." />
+}
+
+@foreach (IGrouping<string, ShowcaseEntry> group in Matches.GroupBy(entry => entry.Group))
+{
+    <section class="group">
+        <h2>@group.Key</h2>
+        <ul>
+            @foreach (ShowcaseEntry entry in group)
+            {
+                <li><a href="/components/@entry.Slug">@entry.Name</a><span>@entry.Summary</span></li>
+            }
+        </ul>
+    </section>
+}
+
+@code {
+    private string _text = string.Empty;
+
+    private IEnumerable<ShowcaseEntry> Matches => ShowcaseCatalog.Entries.Where(entry =>
+        entry.Name.Contains(_text, StringComparison.OrdinalIgnoreCase)
+        || entry.Summary.Contains(_text, StringComparison.OrdinalIgnoreCase)
+        || entry.Members.Any(member => member.Contains(_text, StringComparison.OrdinalIgnoreCase)));
+}

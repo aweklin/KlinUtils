@@ -1,0 +1,8 @@
+@page "/auth/access-denied"
+@layout AuthLayout
+@attribute [AllowAnonymous]
+@attribute [ExcludeFromInteractiveRouting]
+
+<PageTitle>No access - @AppInfo.Name</PageTitle>
+
+<AccessDenied />

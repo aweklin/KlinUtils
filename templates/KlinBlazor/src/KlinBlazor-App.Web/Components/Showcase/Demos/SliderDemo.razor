@@ -1,0 +1,8 @@
+<FormFieldComponent Label="Discount">
+    <SliderComponent Min="0" Max="0.5" Step="0.05" ShowValue="true" ValueFormat="P0" @bind-Value="_discount" />
+</FormFieldComponent>
+<p>₦10,000 becomes ₦@((10_000 * (1 - _discount)).ToString("N0", CultureInfo.CurrentCulture))</p>
+
+@code {
+    private double _discount = 0.1;
+}

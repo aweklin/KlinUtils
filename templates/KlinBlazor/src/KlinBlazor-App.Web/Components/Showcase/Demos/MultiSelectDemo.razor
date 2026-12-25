@@ -1,0 +1,9 @@
+<FormFieldComponent Label="Skills" For="demo-skills">
+    <MultiSelectComponent T="string" id="demo-skills" Items="_skills" IsFilterable="true" Placeholder="Choose skills" @bind-Value="_chosen" />
+</FormFieldComponent>
+<p>@_chosen.Count chosen</p>
+
+@code {
+    private IReadOnlyList<string> _chosen = ["cs"];
+    private readonly SelectItem[] _skills = [new("cs", "C#"), new("js", "JavaScript"), new("sql", "SQL"), new("css", "CSS")];
+}

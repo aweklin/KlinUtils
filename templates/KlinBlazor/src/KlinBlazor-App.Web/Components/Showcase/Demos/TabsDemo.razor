@@ -1,0 +1,12 @@
+<TabsComponent AriaLabel="Customer" @bind-ActiveKey="_tab">
+    <TabComponent Key="details" Title="Details">Name and address</TabComponent>
+    <TabComponent Key="orders" Title="Orders">
+        <TitleContent>Orders <BadgeComponent Label="3" IsPill="true" /></TitleContent>
+        <ChildContent>Three orders</ChildContent>
+    </TabComponent>
+    <TabComponent Key="history" Title="History" IsDisabled="true" />
+</TabsComponent>
+
+@code {
+    private string? _tab = "orders";
+}

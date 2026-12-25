@@ -1,0 +1,96 @@
+@page "/orders"
+
+<PageHeader Title="Orders" Description="Find an order, then choose it to see its details or move it along.">
+    <Actions><a class="btn btn-primary" href="/orders/new"><Icon Name="plus" Size="18" />Create an order</a></Actions>
+</PageHeader>
+
+<div class="toolbar">
+    <div class="grow"><SearchFieldComponent Placeholder="Search by order number or customer" Value="@ViewModel.Query.Text" ValueChanged="text => SearchAsync(ViewModel.Query with { Text = text })" /></div>
+    <button type="button" class="btn" @onclick="OpenFilters"><Icon Name="filter" Size="18" />Filter</button>
+    @foreach (OrderStatus status in ViewModel.Query.Statuses)
+    {
+        <ChipComponent @key="status" Label="@status.ToString()" OnRemove="() => SearchAsync(ViewModel.Query with { Statuses = [.. ViewModel.Query.Statuses.Where(other => other != status)] })" />
+    }
+    @if (ViewModel.Query.From is not null || ViewModel.Query.To is not null)
+    {
+        <ChipComponent Label="@DateRangeText" OnRemove="() => SearchAsync(ViewModel.Query with { From = null, To = null })" />
+    }
+</div>
+
+<DataTableComponent TItem="Order" Items="ViewModel.Results.Items" IsLoading="ViewModel.IsLoading" OnRowClick="order => ViewModel.Select(order)">
+    <Columns>
+        <DataTableColumnComponent Title="Order" Field="order => order.Number" />
+        <DataTableColumnComponent Title="Customer" Field="order => order.CustomerName" />
+        <DataTableColumnComponent Title="Date">@Format.Date(context.Date)</DataTableColumnComponent>
+        <DataTableColumnComponent Title="Status"><BadgeComponent Label="@context.Status.ToString()" Type="Format.Tone(context.Status)" /></DataTableColumnComponent>
+        <DataTableColumnComponent Title="Total" CssClass="number">@Format.Money(context.Total)</DataTableColumnComponent>
+    </Columns>
+    <EmptyContent>
+        <EmptyStateComponent Title="No orders match" Description="Try another search, or remove a filter.">
+            <IconContent><Icon Name="cart" Size="36" /></IconContent>
+        </EmptyStateComponent>
+    </EmptyContent>
+</DataTableComponent>
+
+@if (ViewModel.Results.TotalItems > 0)
+{
+    <div class="row-end">
+        <span class="muted">@ResultText</span>
+        <PaginationComponent TotalItems="ViewModel.Results.TotalItems" PageSize="ViewModel.Query.PageSize" CurrentPage="ViewModel.Query.Page" CurrentPageChanged="page => SearchAsync(ViewModel.Query with { Page = page }, keepPage: true)" />
+    </div>
+}
+
+<DrawerComponent Title="Filter orders" @bind-IsOpen="_areFiltersOpen">
+    <ChildContent>
+        <FormFieldComponent Label="Status" For="status-filter">
+            <MultiSelectComponent T="OrderStatus" id="status-filter" Items="_statuses" Placeholder="Every status" @bind-Value="_draftStatuses" />
+        </FormFieldComponent>
+        <DateRangeComponent Legend="Order date" @bind-StartDate="_draftFrom" @bind-EndDate="_draftTo" />
+    </ChildContent>
+    <FooterContent>
+        <div class="actions">
+            <button type="button" class="btn btn-primary" @onclick="ApplyFiltersAsync">Show orders</button>
+            <button type="button" class="btn" @onclick="() => _areFiltersOpen = false">Cancel</button>
+        </div>
+    </FooterContent>
+</DrawerComponent>
+
+<DrawerComponent Title="@(ViewModel.Selected?.Number ?? "Order")" IsOpen="ViewModel.Selected is not null" IsOpenChanged="_ => ViewModel.Select(null)">
+    <ChildContent>
+        @if (ViewModel.Selected is { } order)
+        {
+            <div class="stack">
+                @if (ViewModel.HasError)
+                {
+                    <div role="alert"><AlertComponent Type="ViewModel.AlertType" Message="@ViewModel.Message" /></div>
+                }
+                <dl class="details">
+                    <dt>Customer</dt><dd><a href="/customers/@order.CustomerId">@order.CustomerName</a></dd>
+                    <dt>Status</dt><dd><BadgeComponent Label="@order.Status.ToString()" Type="Format.Tone(order.Status)" /></dd>
+                    <dt>Ordered</dt><dd>@Format.Date(order.Date)</dd>
+                    <dt>Delivery</dt><dd>@Format.Date(order.DeliveryDate)</dd>
+                </dl>
+                <OrderLines Lines="order.Lines" />
+            </div>
+        }
+    </ChildContent>
+    <FooterContent>
+        <div class="actions">
+            @switch (ViewModel.Selected?.Status)
+            {
+                case OrderStatus.Pending:
+                    <button type="button" class="btn btn-primary" @onclick="() => SetStatusAsync(OrderStatus.Shipped)">Mark as shipped</button>
+                    <button type="button" class="btn" @onclick="CancelOrderAsync">Cancel order</button>
+                    break;
+                case OrderStatus.Shipped:
+                    <button type="button" class="btn btn-primary" @onclick="() => SetStatusAsync(OrderStatus.Delivered)">Mark as delivered</button>
+                    break;
+                default:
+                    <span class="muted">Nothing left to do on this order.</span>
+                    break;
+            }
+        </div>
+    </FooterContent>
+</DrawerComponent>
+
+<ConfirmDialogComponent @ref="_confirm" Title="Cancel this order?" ConfirmLabel="Cancel order" CancelLabel="Keep order" IsDestructive="true" />

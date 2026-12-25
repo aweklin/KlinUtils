@@ -1,0 +1,15 @@
+<button type="button" class="btn" @onclick="DeleteAsync">Delete invoice 7</button>
+<p>@_result</p>
+
+<ConfirmDialogComponent @ref="_confirm" Title="Delete invoice?" ConfirmLabel="Delete" CancelLabel="Keep" IsDestructive="true" />
+
+@code {
+    private ConfirmDialogComponent? _confirm;
+    private string? _result;
+
+    private async Task DeleteAsync()
+    {
+        bool isConfirmed = await _confirm!.ShowAsync("Invoice 7 will be removed for good.");
+        _result = isConfirmed ? "Deleted" : "Kept";
+    }
+}

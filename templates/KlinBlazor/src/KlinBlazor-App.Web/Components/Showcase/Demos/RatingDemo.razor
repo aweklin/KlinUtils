@@ -1,0 +1,7 @@
+<RatingComponent Label="Rate your order" @bind-Value="_stars" />
+<p>@(_stars == 0 ? "Not rated yet" : $"You gave {_stars}")</p>
+<RatingComponent Label="Average rating" Value="4" IsReadOnly="true" />
+
+@code {
+    private int _stars;
+}

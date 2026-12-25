@@ -1,0 +1,8 @@
+<FormFieldComponent Label="Start time" HelpText="Between 09:00 and 17:00">
+    <TimeOnlyComponent Min="new TimeOnly(9, 0)" Max="new TimeOnly(17, 0)" StepSeconds="900" @bind-Value="_start" />
+</FormFieldComponent>
+<p>@(_start?.ToString("t", CultureInfo.CurrentCulture) ?? "No time chosen")</p>
+
+@code {
+    private TimeOnly? _start = new TimeOnly(9, 30);
+}

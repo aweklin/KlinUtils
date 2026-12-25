@@ -1,0 +1,61 @@
+@page "/team"
+@attribute [Authorize(Policy = Policies.ManageTeam)]
+
+<PageHeader Title="Team" Description="Who can use this app. Only administrators can see this page.">
+    <Actions><button type="button" class="btn btn-primary" @onclick="ViewModel.StartAdding"><Icon Name="plus" Size="18" />Add a person</button></Actions>
+</PageHeader>
+
+@if (ViewModel.HasError && ViewModel.Form is null)
+{
+    <div role="alert"><AlertComponent Type="ViewModel.AlertType" Message="@ViewModel.Message" /></div>
+}
+
+<DataTableComponent TItem="TeamMember" Items="ViewModel.Members" IsLoading="ViewModel.IsLoading">
+    <Columns>
+        <DataTableColumnComponent Title="Name" Field="member => member.Name" IsSortable="true">
+            <div class="person">
+                <AvatarComponent Name="@context.Name" Size="ComponentSize.Small" />
+                <div><strong>@context.Name</strong><span class="muted">@context.Email</span></div>
+            </div>
+        </DataTableColumnComponent>
+        <DataTableColumnComponent Title="Role" Field="member => member.Role" IsSortable="true" />
+        <DataTableColumnComponent Title="Can sign in">
+            <SwitchComponent aria-label="@($"{context.Name} can sign in")" Value="context.IsActive" ValueChanged="isActive => ViewModel.UpdateAsync(context with { IsActive = isActive })" />
+        </DataTableColumnComponent>
+        <DataTableColumnComponent CssClass="number">
+            <div class="actions actions-end">
+                <button type="button" class="link-button" @onclick="() => ChangeRoleAsync(context)">Make @(context.Role == Roles.Member ? "administrator" : "member")<span class="sr-only">: @context.Name</span></button>
+                <button type="button" class="link-button" @onclick="() => RemoveAsync(context)">Remove<span class="sr-only"> @context.Name</span></button>
+            </div>
+        </DataTableColumnComponent>
+    </Columns>
+</DataTableComponent>
+
+<ModalDialogComponent IsVisible="ViewModel.Form is not null">
+    <ModalContent>
+        @if (ViewModel.Form is not null)
+        {
+            <FocusTrapComponent OnEscape="ViewModel.StopAdding">
+                <h2 id="modal-title">Add a person</h2>
+                @if (ViewModel.HasError)
+                {
+                    <div role="alert"><AlertComponent Type="ViewModel.AlertType" Message="@ViewModel.Message" /></div>
+                }
+                <EditForm Model="ViewModel.Form" OnValidSubmit="AddAsync" class="dialog-form">
+                    <DataAnnotationsValidator />
+                    <FormFieldComponent Label="Name" IsRequired="true"><TextFieldComponent @bind-Value="ViewModel.Form.Name" /></FormFieldComponent>
+                    <ValidationMessage For="() => ViewModel.Form.Name" />
+                    <FormFieldComponent Label="Email" IsRequired="true"><TextFieldComponent Type="email" @bind-Value="ViewModel.Form.Email" /></FormFieldComponent>
+                    <ValidationMessage For="() => ViewModel.Form.Email" />
+                    <RadioGroupComponent T="string" Legend="Role" IsInline="true" Items="_roles" @bind-Value="ViewModel.Form.Role" />
+                    <div class="row-end">
+                        <button type="button" class="btn" @onclick="ViewModel.StopAdding">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add person</button>
+                    </div>
+                </EditForm>
+            </FocusTrapComponent>
+        }
+    </ModalContent>
+</ModalDialogComponent>
+
+<ConfirmDialogComponent @ref="_confirm" Title="Remove this person?" ConfirmLabel="Remove" CancelLabel="Keep" IsDestructive="true" />

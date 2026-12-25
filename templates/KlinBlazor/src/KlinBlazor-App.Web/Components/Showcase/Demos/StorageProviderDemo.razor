@@ -1,0 +1,31 @@
+@inject IStorageProvider Storage
+
+<div class="actions">
+    <button type="button" class="btn" @onclick="SaveAsync">Save the time</button>
+    <button type="button" class="btn" @onclick="LoadAsync">Read it back</button>
+    <button type="button" class="btn" @onclick="ForgetAsync">Forget it</button>
+</div>
+<p>@_message</p>
+
+@code {
+    private const string Key = "demo-time";
+    private string? _message;
+
+    private async Task SaveAsync()
+    {
+        await Storage.SetAsync(Key, new[] { DateTime.Now });
+        _message = "Saved. Reload the page, then read it back.";
+    }
+
+    private async Task LoadAsync()
+    {
+        DateTime[]? saved = await Storage.GetAsync<DateTime[]>(Key);
+        _message = saved is null ? "Nothing is saved." : $"Saved at {saved[0].ToString("T", CultureInfo.CurrentCulture)}";
+    }
+
+    private async Task ForgetAsync()
+    {
+        await Storage.DeleteAsync(Key);
+        _message = "Forgotten.";
+    }
+}

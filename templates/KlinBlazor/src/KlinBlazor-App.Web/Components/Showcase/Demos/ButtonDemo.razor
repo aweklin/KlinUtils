@@ -1,0 +1,13 @@
+<div class="actions">
+    <ButtonComponent Label="Save" CssClass="btn btn-primary" OnClick="() => _clicks++" />
+    <ButtonComponent Label="Not now" CssClass="btn" OnClick="() => _clicks = 0" />
+    <ButtonComponent Label="Unavailable" CssClass="btn" IsDisabled="true" />
+    <ButtonComponent CssClass="btn" OnClick="() => _clicks++">
+        <Content><Icon Name="plus" Size="18" />With an icon</Content>
+    </ButtonComponent>
+</div>
+<p>Clicked @_clicks times</p>
+
+@code {
+    private int _clicks;
+}

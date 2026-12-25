@@ -1,0 +1,27 @@
+<div class="actions">
+    @foreach (DrawerSide side in Enum.GetValues<DrawerSide>())
+    {
+        <button type="button" class="btn" @onclick="() => Open(side)">@side</button>
+    }
+</div>
+
+<DrawerComponent Title="Filters" Side="_side" @bind-IsOpen="_isOpen">
+    <ChildContent>
+        <SwitchComponent Label="In stock only" @bind-Value="_inStock" />
+    </ChildContent>
+    <FooterContent>
+        <button type="button" class="btn btn-primary" @onclick="() => _isOpen = false">Apply</button>
+    </FooterContent>
+</DrawerComponent>
+
+@code {
+    private DrawerSide _side;
+    private bool _isOpen;
+    private bool _inStock;
+
+    private void Open(DrawerSide side)
+    {
+        _side = side;
+        _isOpen = true;
+    }
+}

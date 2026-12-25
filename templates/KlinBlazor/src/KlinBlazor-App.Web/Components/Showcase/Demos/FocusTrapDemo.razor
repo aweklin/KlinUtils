@@ -1,0 +1,18 @@
+@if (_isOpen)
+{
+    <FocusTrapComponent role="dialog" aria-modal="true" aria-label="Terms" OnEscape="() => _isOpen = false">
+        <p>Tab stays between these two buttons until you close this.</p>
+        <div class="actions">
+            <button type="button" class="btn">Print</button>
+            <button type="button" class="btn btn-primary" @onclick="() => _isOpen = false">Close</button>
+        </div>
+    </FocusTrapComponent>
+}
+else
+{
+    <button type="button" class="btn" @onclick="() => _isOpen = true">Trap the focus</button>
+}
+
+@code {
+    private bool _isOpen;
+}

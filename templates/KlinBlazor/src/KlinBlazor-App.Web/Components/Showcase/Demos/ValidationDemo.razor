@@ -1,0 +1,32 @@
+<EditForm Model="_model" OnValidSubmit="Save">
+    <DataAnnotationsValidator />
+    <FormFieldComponent Label="Email" IsRequired="true">
+        <TextFieldComponent Type="email" @bind-Value="_model.Email" />
+    </FormFieldComponent>
+    <ValidationMessage For="() => _model.Email" />
+    <FormFieldComponent Label="Password" IsRequired="true">
+        <PasswordFieldComponent AutoComplete="new-password" @bind-Value="_model.Password" />
+    </FormFieldComponent>
+    <ValidationMessage For="() => _model.Password" />
+    <ButtonComponent Type="submit" Label="Sign up" CssClass="btn btn-primary" />
+</EditForm>
+<p>@_result</p>
+
+@code {
+    private readonly SignUp _model = new();
+    private string? _result;
+
+    private void Save()
+    {
+        _result = $"Welcome, {_model.Email}";
+    }
+
+    private sealed class SignUp
+    {
+        [Required, EmailAddress]
+        public string Email { get; set; } = string.Empty;
+
+        [Required, MinLength(8)]
+        public string Password { get; set; } = string.Empty;
+    }
+}

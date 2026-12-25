@@ -1,0 +1,12 @@
+<FormFieldComponent Label="Full name">
+    <TextFieldComponent Placeholder="Ada Lovelace" MaxLength="40" @bind-Value="_name" />
+</FormFieldComponent>
+<FormFieldComponent Label="Email">
+    <TextFieldComponent Type="email" Placeholder="you@example.com" @bind-Value="_email" />
+</FormFieldComponent>
+<p>Hello, @(_name.Length == 0 ? "whoever you are" : _name).</p>
+
+@code {
+    private string _name = string.Empty;
+    private string _email = string.Empty;
+}

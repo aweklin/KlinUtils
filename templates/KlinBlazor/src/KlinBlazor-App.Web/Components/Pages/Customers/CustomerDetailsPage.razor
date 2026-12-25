@@ -1,0 +1,80 @@
+@page "/customers/{Id:int}"
+
+@if (ViewModel.IsLoading)
+{
+    <div class="panel"><SkeletonComponent Lines="6" /></div>
+}
+else if (ViewModel.Customer is not { } customer)
+{
+    <CustomerNotFound />
+}
+else
+{
+    <PageHeader Title="@customer.Name" Trail="_trail">
+        <Actions>
+            <a class="btn" href="/customers/@customer.Id/edit">Edit</a>
+            <DropdownMenuComponent Label="More" Placement="OverlayPlacement.BottomEnd" CssClass="btn">
+                <DropdownMenuItemComponent Label="Create an order" Href="@($"/orders/new?customer={customer.Id}")" />
+                <DropdownMenuItemComponent Label="Delete customer" IsDestructive="true" OnClick="DeleteAsync" />
+            </DropdownMenuComponent>
+        </Actions>
+    </PageHeader>
+
+    @if (ViewModel.HasError)
+    {
+        <div role="alert"><AlertComponent Type="ViewModel.AlertType" Message="@ViewModel.Message" /></div>
+    }
+
+    <TabsComponent AriaLabel="Customer" @bind-ActiveKey="_tab">
+        <TabComponent Key="details" Title="Details">
+            <div class="columns-wide">
+                <section class="panel">
+                    <dl class="details">
+                        <dt>Status</dt><dd><BadgeComponent Label="@customer.Status.ToString()" Type="Format.Tone(customer.Status)" /></dd>
+                        <dt>Email</dt><dd class="actions">@customer.Email <CopyButtonComponent Text="@customer.Email" /></dd>
+                        <dt>Phone</dt><dd>@(customer.Phone.Length == 0 ? "Not given" : customer.Phone)</dd>
+                        <dt>City</dt><dd>@customer.City</dd>
+                        <dt>Customer since</dt><dd>@Format.Date(customer.Since)</dd>
+                        <dt>Satisfaction</dt><dd><RatingComponent Label="Satisfaction" Value="customer.Satisfaction" IsReadOnly="true" /></dd>
+                        <dt>Interests</dt>
+                        <dd class="actions">
+                            @foreach (string interest in customer.Interests)
+                            {
+                                <ChipComponent Label="@interest" />
+                            }
+                        </dd>
+                        @if (customer.Notes.Length > 0)
+                        {
+                            <dt>Notes</dt><dd>@customer.Notes</dd>
+                        }
+                    </dl>
+                </section>
+                <section class="panel">
+                    <h2>Spending</h2>
+                    <dl class="details">
+                        <dt>Total spent</dt><dd>@Format.Money(ViewModel.TotalSpent)</dd>
+                        <dt>Credit limit</dt><dd>@Format.Money(customer.CreditLimit)</dd>
+                    </dl>
+                </section>
+            </div>
+        </TabComponent>
+        <TabComponent Key="orders" Title="Orders">
+            <TitleContent>Orders <BadgeComponent Label="@ViewModel.Orders.Count.ToString(CultureInfo.CurrentCulture)" IsPill="true" /></TitleContent>
+            <ChildContent>
+                <DataTableComponent TItem="Order" Items="ViewModel.Orders" PageSize="8" EmptyText="This customer has not ordered yet.">
+                    <Columns>
+                        <DataTableColumnComponent Title="Order" Field="order => order.Number" IsSortable="true" />
+                        <DataTableColumnComponent Title="Date" Field="order => order.Date" IsSortable="true">@Format.Date(context.Date)</DataTableColumnComponent>
+                        <DataTableColumnComponent Title="Status"><BadgeComponent Label="@context.Status.ToString()" Type="Format.Tone(context.Status)" /></DataTableColumnComponent>
+                        <DataTableColumnComponent Title="Total" Field="order => order.Total" IsSortable="true" CssClass="number">@Format.Money(context.Total)</DataTableColumnComponent>
+                    </Columns>
+                </DataTableComponent>
+            </ChildContent>
+        </TabComponent>
+        <TabComponent Key="activity" Title="Activity">
+            <section class="panel"><TimelineComponent Items="ViewModel.Activity" /></section>
+        </TabComponent>
+    </TabsComponent>
+
+    <ConfirmDialogComponent @ref="_confirm" Title="Delete this customer?" ConfirmLabel="Delete customer" CancelLabel="Keep" IsDestructive="true" />
+}

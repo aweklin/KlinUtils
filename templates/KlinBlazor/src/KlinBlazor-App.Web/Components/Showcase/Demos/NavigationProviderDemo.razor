@@ -1,0 +1,10 @@
+@inject INavigationProvider Navigation
+
+<dl class="details">
+    <dt>This page</dt><dd>@Navigation.RelativePath.ToString()</dd>
+    <dt>An API address</dt><dd>@Navigation.ToAbsoluteUrl("api/user")</dd>
+</dl>
+<div class="actions">
+    <button type="button" class="btn" @onclick="@(() => Navigation.NavigateTo("orders", isInternalUrl: true))">Go to orders</button>
+    <button type="button" class="btn" @onclick="() => Navigation.BackAsync()">Back</button>
+</div>

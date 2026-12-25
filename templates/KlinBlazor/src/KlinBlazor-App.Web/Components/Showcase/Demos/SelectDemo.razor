@@ -1,0 +1,14 @@
+<FormFieldComponent Label="City">
+    <SelectComponent T="int" Items="_cities" Placeholder="Choose a city" @bind-Value="_cityId" />
+</FormFieldComponent>
+<FormFieldComponent Label="Severity">
+    <SelectComponent T="AlertType" Items="_types" @bind-Value="_type" />
+</FormFieldComponent>
+<p>City number @_cityId, severity @_type</p>
+
+@code {
+    private int _cityId;
+    private AlertType _type = AlertType.Warning;
+    private readonly SelectItem[] _cities = [new("1", "Lagos"), new("2", "Abuja"), new("3", "Kano")];
+    private readonly SelectItem[] _types = [new("Info", "Information"), new("Warning", "Warning"), new("Error", "Error")];
+}

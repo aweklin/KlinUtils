@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <PackageType>Template</PackageType>
+    <PackageId>KlinBlazor.Templates</PackageId>
+    <Version>0.1.1</Version>
+    <Title>KlinBlazor project template</Title>
+    <Authors>Aweklin</Authors>
+    <Description>A dotnet new template for Aweklin-branded Blazor admin apps, built with KlinUtils.Blazor.</Description>
+    <PackageTags>dotnet-new;template;templates;blazor;admin;dashboard</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <RepositoryUrl>https://github.com/aweklin/KlinUtils/tree/main/templates</RepositoryUrl>
+
+    <!-- The package holds only the template's files: nothing here is compiled. -->
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <IncludeContentInPack>true</IncludeContentInPack>
+    <ContentTargetFolders>content</ContentTargetFolders>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <!-- Keeps .gitignore, .editorconfig and .template.config, which NuGet leaves out by default. -->
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <NoWarn>$(NoWarn);NU5110;NU5111;NU5119;NU5128</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="KlinBlazor/**/*" Exclude="KlinBlazor/**/bin/**;KlinBlazor/**/obj/**;KlinBlazor/**/TestResults/**;KlinBlazor/**/.vs/**;KlinBlazor/**/*.user;KlinBlazor/**/.DS_Store" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="KlinBlazor/.template.config/icon.png" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,10 @@
+<RadioGroupComponent T="string" Legend="How should we deliver it?" Items="_methods" @bind-Value="_method" />
+<RadioGroupComponent T="int" Legend="Copies" IsInline="true" Items="_copies" @bind-Value="_copyCount" />
+<p>@_copyCount by @_method</p>
+
+@code {
+    private string _method = "courier";
+    private int _copyCount = 1;
+    private readonly SelectItem[] _methods = [new("courier", "Courier"), new("pickup", "Pick it up")];
+    private readonly SelectItem[] _copies = [new("1", "One"), new("2", "Two"), new("3", "Three")];
+}

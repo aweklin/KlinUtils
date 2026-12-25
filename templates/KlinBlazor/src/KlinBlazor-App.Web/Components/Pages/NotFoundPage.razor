@@ -1,0 +1,10 @@
+@page "/not-found"
+@layout AuthLayout
+@attribute [AllowAnonymous]
+@attribute [ExcludeFromInteractiveRouting]
+
+<PageTitle>Page not found - @AppInfo.Name</PageTitle>
+
+<h1 class="auth-title">Page not found</h1>
+<p class="muted">The address may be mistyped, or the page may have moved.</p>
+<p><a class="btn btn-primary" href="/">Go to the dashboard</a></p>

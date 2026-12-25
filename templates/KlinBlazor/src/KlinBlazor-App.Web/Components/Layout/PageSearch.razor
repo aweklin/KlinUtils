@@ -1,0 +1,35 @@
+@inject NavigationManager Navigation
+
+<div class="page-search">
+    <AutocompleteComponent T="string" @key="_searches" Items="_pages" Placeholder="Go to a page" aria-label="Go to a page" Value="@null" ValueChanged="Go" />
+</div>
+
+@code {
+    private int _searches;
+
+    private readonly SelectItem[] _pages =
+    [
+        new("/", "Dashboard"),
+        new("/customers", "Customers"),
+        new("/customers/new", "Add a customer"),
+        new("/orders", "Orders"),
+        new("/orders/new", "Create an order"),
+        new("/settings", "Settings"),
+        new("/help", "Help"),
+        @*#if (IncludeShowcase) *@
+        .. Showcase.ShowcaseCatalog.Entries.Select(entry => new SelectItem($"/components/{entry.Slug}", $"{entry.Name} component")),
+        @*#endif *@
+    ];
+
+    private void Go(string? route)
+    {
+        if (string.IsNullOrEmpty(route))
+        {
+            return;
+        }
+
+        // A new key gives an empty box for the next search.
+        _searches++;
+        Navigation.NavigateTo(route);
+    }
+}

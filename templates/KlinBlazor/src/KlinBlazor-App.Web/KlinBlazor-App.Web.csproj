@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>KlinBlazor_App.Web</RootNamespace>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+    <!-- CA2007: Blazor components must continue on their own synchronization context, so ConfigureAwait(false) is wrong here. -->
+    <NoWarn>$(NoWarn);CA2007</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="KlinUtils.Blazor" />
+    <PackageReference Include="KlinUtils.Common" />
+    <PackageReference Include="Serilog.AspNetCore" />
+  </ItemGroup>
+
+  <!--#if (IncludeShowcase) -->
+  <!-- The gallery shows the source of each demo, read from these resources, so the code on screen is always the code that runs. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Components/Showcase/Demos/*.razor" LogicalName="demo:%(Filename)" WithCulture="false" />
+  </ItemGroup>
+
+  <!--#endif -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="KlinBlazor-App.Web.Tests.Unit" />
+    <InternalsVisibleTo Include="KlinBlazor-App.Web.Tests.Integration" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,35 @@
+@inject IOrderService Orders
+
+<PopoverComponent Label="Notifications" Placement="OverlayPlacement.BottomEnd" CssClass="icon-button">
+    <TriggerContent>
+        <Icon Name="bell" />
+        <span class="sr-only">Notifications</span>
+        @if (_pending.Count > 0)
+        {
+            <span class="count">@_pending.Count</span>
+        }
+    </TriggerContent>
+    <ChildContent>
+        <p class="popover-title">Orders waiting to ship</p>
+        @if (_pending.Count == 0)
+        {
+            <p class="muted">Nothing is waiting.</p>
+        }
+        <ul class="plain-list">
+            @foreach (Order order in _pending.Take(5))
+            {
+                <li><span>@order.CustomerName</span><span class="muted">@order.Number</span></li>
+            }
+        </ul>
+        <a href="/orders">See all orders</a>
+    </ChildContent>
+</PopoverComponent>
+
+@code {
+    private IReadOnlyList<Order> _pending = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _pending = [.. (await Orders.GetAllAsync()).Where(order => order.Status == OrderStatus.Pending)];
+    }
+}

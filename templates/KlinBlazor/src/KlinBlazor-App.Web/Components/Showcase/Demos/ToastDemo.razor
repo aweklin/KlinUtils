@@ -1,0 +1,10 @@
+@inject IToastService Toasts
+
+@* The container that shows these is in MainLayout.razor: <ToastContainerComponent Position="ToastPosition.BottomCenter" /> *@
+<div class="actions">
+    <button type="button" class="btn" @onclick="@(() => Toasts.ShowSuccess("The customer was saved.", "Done"))">Success</button>
+    <button type="button" class="btn" @onclick="@(() => Toasts.ShowInfo("A new version is ready."))">Information</button>
+    <button type="button" class="btn" @onclick="@(() => Toasts.ShowError("The payment was declined."))">Error</button>
+    <button type="button" class="btn" @onclick="@(() => Toasts.Show(AlertType.Warning, "You are offline.", duration: TimeSpan.Zero))">Stays until dismissed</button>
+    <button type="button" class="btn" @onclick="Toasts.Clear">Clear all</button>
+</div>

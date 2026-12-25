@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Aweklin Systems",
+  "classifications": [ "Web", "Blazor", "Admin", "Solution" ],
+  "identity": "Aweklin.KlinBlazor.CSharp",
+  "groupIdentity": "Aweklin.KlinBlazor",
+  "name": "KlinBlazor Admin App",
+  "description": "An Aweklin-branded Blazor admin app built with KlinUtils.Blazor: sign-in, dashboard, customers, orders, team, settings, tests and a live gallery of every component.",
+  "shortName": "klinblazor",
+  "defaultName": "KlinBlazorApp",
+  "sourceName": "KlinBlazor-App",
+  "preferNameDirectory": true,
+  "tags": { "language": "C#", "type": "solution" },
+  "symbols": {
+    "IncludeShowcase": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "displayName": "Include the component gallery",
+      "description": "Adds the /components pages, with a live example and the source of every KlinUtils.Blazor component."
+    },
+    "skipRestore": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "displayName": "Skip restore",
+      "description": "Creates the project without restoring its NuGet packages."
+    },
+    "httpPort": { "type": "generated", "generator": "port", "parameters": { "low": 5000, "high": 5300 }, "replaces": "5150" },
+    "httpsPort": { "type": "generated", "generator": "port", "parameters": { "low": 7000, "high": 7300 }, "replaces": "7228" }
+  },
+  "sources": [
+    {
+      "exclude": [ "**/[Bb]in/**", "**/[Oo]bj/**", ".template.config/**", "**/*.user", "**/.vs/**", "**/.DS_Store" ],
+      "modifiers": [
+        { "condition": "(!IncludeShowcase)", "exclude": [ "src/KlinBlazor-App.Web/Components/Showcase/**", "tests/KlinBlazor-App.Web.Tests.Unit/Showcase/**" ] }
+      ]
+    }
+  ],
+  "primaryOutputs": [ { "path": "KlinBlazor-App.slnx" } ],
+  "postActions": [
+    {
+      "id": "restore",
+      "condition": "(!skipRestore)",
+      "description": "Restore NuGet packages required by this project.",
+      "manualInstructions": [ { "text": "Run 'dotnet restore'" } ],
+      "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
+      "continueOnError": true
+    }
+  ]
+}

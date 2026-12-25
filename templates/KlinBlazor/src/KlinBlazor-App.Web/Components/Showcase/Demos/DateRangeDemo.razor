@@ -1,0 +1,7 @@
+<DateRangeComponent Legend="Stay" StartLabel="Check in" EndLabel="Check out" @bind-StartDate="_from" @bind-EndDate="_to" />
+<p>@(_from is null || _to is null ? "Choose both dates" : $"{_to.Value.DayNumber - _from.Value.DayNumber} nights")</p>
+
+@code {
+    private DateOnly? _from;
+    private DateOnly? _to;
+}

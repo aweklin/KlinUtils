@@ -1,0 +1,11 @@
+<div class="actions">
+    @foreach (string tag in _tags)
+    {
+        <ChipComponent @key="tag" Label="@tag" OnRemove="() => _tags.Remove(tag)" />
+    }
+    <ChipComponent Label="Always here" />
+</div>
+
+@code {
+    private readonly List<string> _tags = ["Lagos", "Abuja", "Kano"];
+}

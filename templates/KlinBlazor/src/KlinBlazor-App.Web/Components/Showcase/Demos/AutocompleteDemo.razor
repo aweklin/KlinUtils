@@ -1,0 +1,9 @@
+<FormFieldComponent Label="City" For="demo-city">
+    <AutocompleteComponent T="int" id="demo-city" Items="_cities" Placeholder="Type a city" @bind-Value="_cityId" />
+</FormFieldComponent>
+<p>City number @_cityId</p>
+
+@code {
+    private int _cityId = 2;
+    private readonly SelectItem[] _cities = [new("1", "Lagos"), new("2", "Abuja"), new("3", "Lafia"), new("4", "Lokoja")];
+}

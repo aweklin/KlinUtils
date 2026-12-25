@@ -1,0 +1,10 @@
+<TimelineComponent Items="_events" />
+
+@code {
+    private readonly TimelineItem[] _events =
+    [
+        new("Order placed", Time: "Monday 09:12"),
+        new("Payment received", "Bank transfer", "Monday 09:40", AlertType.Success),
+        new("Delivery delayed", "Heavy rain in Benin City", "Tuesday 14:30", AlertType.Warning),
+    ];
+}

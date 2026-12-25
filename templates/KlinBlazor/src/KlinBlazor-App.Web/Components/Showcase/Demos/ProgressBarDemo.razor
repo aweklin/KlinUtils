@@ -1,0 +1,9 @@
+<div class="stack">
+    <ProgressBarComponent Label="Uploading" Value="_done" Max="20" ShowPercentage="true" />
+    <ProgressBarComponent Label="Preparing" Type="AlertType.Info" />
+    <button type="button" class="btn" @onclick="() => _done = _done >= 20 ? 0 : _done + 5">Move on</button>
+</div>
+
+@code {
+    private double _done = 5;
+}

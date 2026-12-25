@@ -1,0 +1,7 @@
+<FileDropComponent Accept=".pdf,image/*" MaxFiles="3" MaxFileSize="MaxSize" HelpText="PDF or images, up to 5 MB each" @bind-Files="_files" />
+<p>@_files.Count ready to upload</p>
+
+@code {
+    private const long MaxSize = 5 * 1024 * 1024;
+    private IReadOnlyList<IBrowserFile> _files = [];
+}

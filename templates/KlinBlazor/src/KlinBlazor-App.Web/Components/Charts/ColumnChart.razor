@@ -1,0 +1,79 @@
+@* One series over time. The bars are plain elements, so they follow the theme and need no script. *@
+<figure class="column-chart">
+    <figcaption class="sr-only">@Title</figcaption>
+    <div class="plot">
+        @foreach (decimal tick in Ticks)
+        {
+            <div class="gridline" style="bottom: @Percent(tick)"><span>@TickFormat(tick)</span></div>
+        }
+        <div class="columns">
+            @foreach (BarChartItem item in Items)
+            {
+                <div class="column" tabindex="0" role="img" aria-label="@($"{item.Label}: {item.Text}")">
+                    <div class="mark" style="height: @Percent(item.Value)">
+                        <span class="tip" aria-hidden="true"><strong>@item.Text</strong> @item.Label</span>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="labels" aria-hidden="true">
+        @foreach (BarChartItem item in Items)
+        {
+            <span>@item.Label.Split(' ')[0]</span>
+        }
+    </div>
+</figure>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<BarChartItem> Items { get; set; } = [];
+
+    /// <summary>
+    /// Gets or sets how the numbers on the axis are written.
+    /// </summary>
+    [Parameter]
+    public Func<decimal, string> TickFormat { get; set; } = value => value.ToString("N0", CultureInfo.CurrentCulture);
+
+    private decimal Step { get; set; } = 1;
+
+    private decimal Maximum { get; set; } = 1;
+
+    private IEnumerable<decimal> Ticks
+    {
+        get
+        {
+            for (decimal tick = 0; tick <= Maximum; tick += Step)
+            {
+                yield return tick;
+            }
+        }
+    }
+
+    protected override void OnParametersSet()
+    {
+        decimal highest = Items.Count == 0 ? 0 : Items.Max(item => item.Value);
+        Step = NiceStep(highest / 4);
+        Maximum = Math.Max(Step, Math.Ceiling(highest / Step) * Step);
+    }
+
+    private static decimal NiceStep(decimal rough)
+    {
+        if (rough <= 0)
+        {
+            return 1;
+        }
+
+        decimal magnitude = (decimal)Math.Pow(10, Math.Floor(Math.Log10((double)rough)));
+        decimal[] multiples = [1, 2, 5, 10];
+        return multiples.First(multiple => multiple * magnitude >= rough) * magnitude;
+    }
+
+    private string Percent(decimal value)
+    {
+        return (value / Maximum * 100).ToString("0.##", CultureInfo.InvariantCulture) + "%";
+    }
+}

@@ -1,0 +1,28 @@
+@page "/help"
+
+<PageHeader Title="Help" Description="How to turn this starting point into your own app." />
+
+<div class="narrow">
+    <AccordionComponent AllowMultiple="true">
+        <AccordionItemComponent Title="How do I change the colours and the logo?" IsExpanded="true">
+            <p>Edit <code>wwwroot/css/theme.css</code>. It holds every colour, for light and dark, and the components follow it. The logo is <code>Components/Layout/BrandLogo.razor</code>, and the browser tab icon is <code>wwwroot/favicon.svg</code>.</p>
+        </AccordionItemComponent>
+        <AccordionItemComponent Title="How do I change the app's name?">
+            <p>Edit <code>Common/AppInfo.cs</code>.</p>
+        </AccordionItemComponent>
+        <AccordionItemComponent Title="How do I connect real data?">
+            <p>Implement <code>ICustomerService</code>, <code>IOrderService</code> and <code>ITeamService</code> from the <code>Data</code> folder, then register your classes in <code>DependencyManager.cs</code>. The pages do not change. Delete <code>Data/Sample</code> when nothing uses it.</p>
+        </AccordionItemComponent>
+        <AccordionItemComponent Title="How do I set up sign-in?">
+            <p>The demo accounts only work in Development. Elsewhere nobody can sign in until you implement <code>IUserDirectory</code> with your own identity provider and register it in <code>DependencyManager.cs</code>.</p>
+        </AccordionItemComponent>
+        <AccordionItemComponent Title="How do I add a page?">
+            <p>Add a folder under <code>Components/Pages</code> with the page and its view model, register the view model in <code>DependencyManager.cs</code>, and link the page from <code>Components/Layout/NavMenu.razor</code>. New pages need a signed-in user unless you add <code>[AllowAnonymous]</code>.</p>
+        </AccordionItemComponent>
+        @*#if (IncludeShowcase) *@
+        <AccordionItemComponent Title="How do I use a component?">
+            <p>The <a href="/components">component gallery</a> shows each one with its code. To remove the gallery, delete <code>Components/Showcase</code> and its tests, and the lines that mention it in <code>NavMenu.razor</code>, <code>PageSearch.razor</code>, <code>HelpPage.razor</code> and the project file.</p>
+        </AccordionItemComponent>
+        @*#endif *@
+    </AccordionComponent>
+</div>

@@ -1,0 +1,13 @@
+<nav class="nav" aria-label="Main">
+    <NavLink href="/" Match="NavLinkMatch.All"><Icon Name="home" />Dashboard</NavLink>
+    <NavLink href="/customers"><Icon Name="users" />Customers</NavLink>
+    <NavLink href="/orders"><Icon Name="cart" />Orders</NavLink>
+    <AuthorizeView Policy="@Policies.ManageTeam">
+        <NavLink href="/team"><Icon Name="shield" />Team</NavLink>
+    </AuthorizeView>
+    <NavLink href="/settings"><Icon Name="settings" />Settings</NavLink>
+    <NavLink href="/help"><Icon Name="help" />Help</NavLink>
+    @*#if (IncludeShowcase) *@
+    <NavLink href="/components"><Icon Name="grid" />Components</NavLink>
+    @*#endif *@
+</nav>

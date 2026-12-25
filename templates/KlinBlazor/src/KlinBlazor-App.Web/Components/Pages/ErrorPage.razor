@@ -1,0 +1,24 @@
+@page "/error"
+@layout AuthLayout
+@attribute [AllowAnonymous]
+@attribute [ExcludeFromInteractiveRouting]
+@using System.Diagnostics
+
+<PageTitle>Something went wrong - @AppInfo.Name</PageTitle>
+
+<h1 class="auth-title">Something went wrong</h1>
+<p class="muted">Your request could not be completed. Try again, and give this reference to support if it keeps happening.</p>
+<p><code>@_reference</code></p>
+<p><a class="btn btn-primary" href="/">Go to the dashboard</a></p>
+
+@code {
+    private string? _reference;
+
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    protected override void OnInitialized()
+    {
+        _reference = Activity.Current?.Id ?? HttpContext?.TraceIdentifier;
+    }
+}

@@ -1,0 +1,6 @@
+.bar-list { margin: 0; display: grid; gap: 1rem; }
+.bar-list > div { display: grid; grid-template-columns: 1fr auto; gap: .375rem .75rem; }
+dt { color: var(--ink-2); }
+dd { margin: 0; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.track { grid-column: 1 / -1; height: .5rem; }
+.fill { height: 100%; min-width: 2px; background: var(--chart); border-radius: 0 4px 4px 0; }

@@ -1,0 +1,7 @@
+<StepperComponent Steps="_steps" CanSelectCompleted="true" @bind-CurrentStep="_step" />
+<p><button type="button" class="btn" disabled="@(_step == _steps.Length)" @onclick="() => _step++">Finish this step</button></p>
+
+@code {
+    private int _step = 1;
+    private readonly StepItem[] _steps = [new("Cart"), new("Payment", "Card or transfer"), new("Done")];
+}

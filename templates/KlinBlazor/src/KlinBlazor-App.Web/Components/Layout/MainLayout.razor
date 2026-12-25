@@ -1,0 +1,80 @@
+@inherits LayoutComponentBase
+@inject BrowserScripts Scripts
+@inject NavigationManager Navigation
+@implements IDisposable
+
+<a class="skip-link" href="@SkipTarget">Skip to content</a>
+
+<div class="shell">
+    <aside class="sidebar">
+        <a class="sidebar-brand" href="/" aria-label="@AppInfo.Name home"><BrandLogo /></a>
+        <NavMenu />
+    </aside>
+
+    <div class="workspace">
+        <header class="topbar">
+            <button type="button" class="icon-button menu-button" aria-label="Open the menu" @onclick="() => _isMenuOpen = true"><Icon Name="menu" /></button>
+            <PageSearch />
+            <div class="topbar-end">
+                <TooltipComponent Text="Light or dark" Placement="TooltipPlacement.Bottom">
+                    <button type="button" class="icon-button" aria-label="Switch between light and dark" @onclick="ToggleThemeAsync">
+                        <span class="light-only"><Icon Name="moon" /></span><span class="dark-only"><Icon Name="sun" /></span>
+                    </button>
+                </TooltipComponent>
+                <NotificationsMenu />
+                <UserMenu />
+            </div>
+        </header>
+        <main id="content" class="content">
+            <ErrorBoundary @ref="_errorBoundary">
+                <ChildContent>@Body</ChildContent>
+                <ErrorContent>
+                    <EmptyStateComponent Title="Something went wrong on this page" Description="The problem has been logged. Try again, or go back to the dashboard.">
+                        <ChildContent><button type="button" class="btn btn-primary" @onclick="() => _errorBoundary?.Recover()">Try again</button></ChildContent>
+                    </EmptyStateComponent>
+                </ErrorContent>
+            </ErrorBoundary>
+        </main>
+    </div>
+</div>
+
+<DrawerComponent Title="@AppInfo.Name" Side="DrawerSide.Left" @bind-IsOpen="_isMenuOpen">
+    <NavMenu />
+</DrawerComponent>
+
+<ToastContainerComponent Position="ToastPosition.BottomCenter" />
+
+<div id="blazor-error-ui" data-nosnippet>
+    The connection to the app was lost.
+    <a href="." class="reload">Reload</a>
+    <button type="button" class="dismiss" aria-label="Dismiss">✕</button>
+</div>
+
+@code {
+    private ErrorBoundary? _errorBoundary;
+    private bool _isMenuOpen;
+
+    private string SkipTarget => "/" + Navigation.ToBaseRelativePath(Navigation.Uri).Split('#')[0] + "#content";
+
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= OnLocationChanged;
+    }
+
+    protected override void OnInitialized()
+    {
+        Navigation.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        _isMenuOpen = false;
+        _errorBoundary?.Recover();
+        InvokeAsync(StateHasChanged);
+    }
+
+    private async Task ToggleThemeAsync()
+    {
+        await Scripts.ToggleThemeAsync();
+    }
+}

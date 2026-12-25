@@ -1,6 +1,6 @@
 name: "Deploy to NuGet"
 
-# Publishes KlinUtils.Common and KlinUtils.Blazor with the versions set in their project files.
+# Publishes KlinUtils.Common, KlinUtils.Blazor and KlinBlazor.Templates with the versions set in their project files.
 # Runs when a version tag such as v0.1.1 is pushed, or by hand from the Actions tab.
 #
 # Authentication uses NuGet trusted publishing, so there is no long-lived API key to store. It needs:
@@ -65,6 +65,7 @@ jobs:
               --include-symbols -p:SymbolPackageFormat=snupkg \
               --output "$PACKAGE_OUTPUT_DIRECTORY"
           done
+          dotnet pack templates/KlinBlazor.Templates.csproj --no-build --configuration Release --output "$PACKAGE_OUTPUT_DIRECTORY"
 
       - name: Get a short-lived NuGet API key
         id: login

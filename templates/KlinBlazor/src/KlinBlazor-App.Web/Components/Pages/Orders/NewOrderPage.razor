@@ -1,0 +1,68 @@
+@page "/orders/new"
+
+<PageHeader Title="Create an order" Trail="_trail" />
+
+<div class="stack narrow">
+    <StepperComponent Steps="_steps" CanSelectCompleted="true" @bind-CurrentStep="ViewModel.Step" />
+
+    <section class="panel">
+        @if (ViewModel.HasError)
+        {
+            <div role="alert"><AlertComponent Type="ViewModel.AlertType" Message="@ViewModel.Message" /></div>
+        }
+
+        @switch (ViewModel.Step)
+        {
+            case 0:
+                <h2>Who is it for?</h2>
+                <FormFieldComponent Label="Customer" For="customer" HelpText="Type part of the name.">
+                    <AutocompleteComponent T="int" id="customer" SearchProvider="ViewModel.FindCustomersAsync" SelectedText="@ViewModel.CustomerName" @bind-Value="ViewModel.CustomerId" />
+                </FormFieldComponent>
+                break;
+            case 1:
+                <h2>What are they buying?</h2>
+                <div class="toolbar">
+                    <label class="grow">
+                        <span class="sr-only">Product</span>
+                        <SelectComponent T="string" Items="Products" Placeholder="Choose a product" @bind-Value="ViewModel.ProductCode" />
+                    </label>
+                    <label class="quantity">
+                        <span class="sr-only">Quantity</span>
+                        <NumberTextFieldComponent T="int" Placeholder="Quantity" @bind-Value="ViewModel.Quantity" />
+                    </label>
+                    <button type="button" class="btn" @onclick="ViewModel.AddLine">Add</button>
+                </div>
+                <OrderLines Lines="ViewModel.Lines" OnRemove="ViewModel.RemoveLine" />
+                break;
+            case 2:
+                <h2>When should it arrive?</h2>
+                <FormFieldComponent Label="Delivery date"><DateOnlyComponent @bind-Value="ViewModel.DeliveryDate" /></FormFieldComponent>
+                break;
+            default:
+                <h2>Check the order</h2>
+                <dl class="details">
+                    <dt>Customer</dt><dd>@ViewModel.CustomerName</dd>
+                    <dt>Delivery</dt><dd>@Format.Date(ViewModel.DeliveryDate)</dd>
+                </dl>
+                <div class="review"><OrderLines Lines="ViewModel.Lines" /></div>
+                break;
+        }
+
+        <div class="row-end">
+            <div>
+                @if (ViewModel.Step > 0)
+                {
+                    <button type="button" class="btn" @onclick="ViewModel.Back">Back</button>
+                }
+            </div>
+            @if (ViewModel.Step < NewOrderViewModel.LastStep)
+            {
+                <button type="button" class="btn btn-primary" @onclick="ViewModel.NextAsync">Continue</button>
+            }
+            else
+            {
+                <button type="button" class="btn btn-primary" @onclick="CreateAsync">Create order</button>
+            }
+        </div>
+    </section>
+</div>

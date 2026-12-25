@@ -1,0 +1,12 @@
+<FormFieldComponent Label="Price">
+    <NumberTextFieldComponent T="decimal" @bind-Value="_price" />
+</FormFieldComponent>
+<FormFieldComponent Label="Quantity" HelpText="Optional. An empty field is null.">
+    <NumberTextFieldComponent T="int?" @bind-Value="_quantity" />
+</FormFieldComponent>
+<p>Total: @((_price * (_quantity ?? 0)).ToString("N2", CultureInfo.CurrentCulture))</p>
+
+@code {
+    private decimal _price = 1500.5m;
+    private int? _quantity = 2;
+}

@@ -1,0 +1,40 @@
+@page "/auth/login"
+@layout AuthLayout
+@attribute [AllowAnonymous]
+@attribute [ExcludeFromInteractiveRouting]
+
+<PageTitle>Sign in - @AppInfo.Name</PageTitle>
+
+<h1 class="auth-title">Sign in to @AppInfo.Name</h1>
+
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <div class="auth-alert" role="alert"><AlertComponent Type="AlertType.Error" Message="@ErrorMessage" /></div>
+}
+
+@* This page is a plain form post, so it uses Blazor's own inputs, which carry the field names the server reads. *@
+<EditForm Model="Request" FormName="login" OnValidSubmit="SignInAsync" method="post">
+    <DataAnnotationsValidator />
+    <FormFieldComponent Label="Email" For="email">
+        <InputText id="email" type="email" class="field" autocomplete="username" @bind-Value="Request!.Email" />
+        <ValidationMessage For="() => Request!.Email" />
+    </FormFieldComponent>
+    <FormFieldComponent Label="Password" For="password">
+        <InputText id="password" type="password" class="field" autocomplete="current-password" @bind-Value="Request!.Password" />
+        <ValidationMessage For="() => Request!.Password" />
+    </FormFieldComponent>
+    <ButtonComponent Type="submit" Label="Sign in" CssClass="btn btn-primary btn-wide" />
+</EditForm>
+
+@if (DemoUsers.Count > 0)
+{
+    <div class="demo-accounts">
+        <DividerComponent Label="Demo accounts, in Development only" />
+        <ul class="plain-list">
+            @foreach (DemoUser user in DemoUsers)
+            {
+                <li><span>@user.Email</span><code>@user.Password</code></li>
+            }
+        </ul>
+    </div>
+}
