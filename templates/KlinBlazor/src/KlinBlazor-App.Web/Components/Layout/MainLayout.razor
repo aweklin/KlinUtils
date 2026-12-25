@@ -14,14 +14,18 @@
     <div class="workspace">
         <header class="topbar">
             <button type="button" class="icon-button menu-button" aria-label="Open the menu" @onclick="() => _isMenuOpen = true"><Icon Name="menu" /></button>
+            @*#if (IncludeSamples) *@
             <PageSearch />
+            @*#endif *@
             <div class="topbar-end">
                 <TooltipComponent Text="Light or dark" Placement="TooltipPlacement.Bottom">
                     <button type="button" class="icon-button" aria-label="Switch between light and dark" @onclick="ToggleThemeAsync">
                         <span class="light-only"><Icon Name="moon" /></span><span class="dark-only"><Icon Name="sun" /></span>
                     </button>
                 </TooltipComponent>
+                @*#if (IncludeSamples) *@
                 <NotificationsMenu />
+                @*#endif *@
                 <UserMenu />
             </div>
         </header>
@@ -29,7 +33,7 @@
             <ErrorBoundary @ref="_errorBoundary">
                 <ChildContent>@Body</ChildContent>
                 <ErrorContent>
-                    <EmptyStateComponent Title="Something went wrong on this page" Description="The problem has been logged. Try again, or go back to the dashboard.">
+                    <EmptyStateComponent Title="Something went wrong on this page" Description="The problem has been logged. Try again, or go back to the home page.">
                         <ChildContent><button type="button" class="btn btn-primary" @onclick="() => _errorBoundary?.Recover()">Try again</button></ChildContent>
                     </EmptyStateComponent>
                 </ErrorContent>

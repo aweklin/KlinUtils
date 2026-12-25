@@ -20,8 +20,15 @@ Sign in with one of the demo accounts shown on the sign-in page. Visual Studio a
 
 | Option | Default | Meaning |
 | --- | --- | --- |
+| `--empty` | `false` | Starts from a blank home page. Keeps sign-in, the layout, the theme and the tests, and leaves out the sample pages, their data and the gallery. |
 | `--include-showcase` | `true` | Adds `/components`, a gallery with a live example and the code of every KlinUtils.Blazor component. |
 | `--no-restore` | `false` | Skips `dotnet restore`. |
+
+To start from scratch:
+
+```bash
+dotnet new klinblazor -n Contoso.Sales --empty
+```
 
 ## What you get
 
@@ -42,7 +49,7 @@ dotnet new uninstall KlinBlazor.Templates
 
 `KlinBlazor` is an ordinary solution, so open `KlinBlazor/KlinBlazor-App.slnx` and run it. `KlinBlazor-App` and `KlinBlazor_App` are replaced by the new project's name.
 
-Then check that new projects build and pass their tests, with and without the gallery:
+Then check that new projects build and pass their tests, full, without the gallery, and empty:
 
 ```bash
 ./templates/verify.sh

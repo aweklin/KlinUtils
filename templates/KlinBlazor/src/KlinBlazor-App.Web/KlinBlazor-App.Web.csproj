@@ -13,7 +13,7 @@
     <PackageReference Include="Serilog.AspNetCore" />
   </ItemGroup>
 
-  <!--#if (IncludeShowcase) -->
+  <!--#if (Gallery) -->
   <!-- The gallery shows the source of each demo, read from these resources, so the code on screen is always the code that runs. -->
   <ItemGroup>
     <EmbeddedResource Include="Components/Showcase/Demos/*.razor" LogicalName="demo:%(Filename)" WithCulture="false" />

@@ -38,7 +38,7 @@ create() {
   shift
   echo "== $name $*"
   dotnet new klinblazor --name "$name" --output "$work/$name" --no-restore --debug:custom-hive "$hive" "$@"
-  if grep -rIlE 'KlinBlazor[-_]App|#if|#endif' "$work/$name"; then
+  if grep -rIlE 'KlinBlazor[-_]App|#if|#else|#endif|IncludeSamples' "$work/$name"; then
     echo "The files above still contain template markers." >&2
     exit 1
   fi
@@ -47,3 +47,4 @@ create() {
 
 create Contoso.Sales
 create my-app --include-showcase false
+create Blank.App --empty

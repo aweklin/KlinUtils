@@ -1,7 +1,12 @@
 {
   "$schema": "http://json.schemastore.org/template",
   "author": "Aweklin Systems",
-  "classifications": [ "Web", "Blazor", "Admin", "Solution" ],
+  "classifications": [
+    "Web",
+    "Blazor",
+    "Admin",
+    "Solution"
+  ],
   "identity": "Aweklin.KlinBlazor.CSharp",
   "groupIdentity": "Aweklin.KlinBlazor",
   "name": "KlinBlazor Admin App",
@@ -10,14 +15,24 @@
   "defaultName": "KlinBlazorApp",
   "sourceName": "KlinBlazor-App",
   "preferNameDirectory": true,
-  "tags": { "language": "C#", "type": "solution" },
+  "tags": {
+    "language": "C#",
+    "type": "solution"
+  },
   "symbols": {
+    "Empty": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "displayName": "Empty app",
+      "description": "Starts from a blank home page, with sign-in, the layout and the theme, and without the sample pages, their data or the component gallery."
+    },
     "IncludeShowcase": {
       "type": "parameter",
       "datatype": "bool",
       "defaultValue": "true",
       "displayName": "Include the component gallery",
-      "description": "Adds the /components pages, with a live example and the source of every KlinUtils.Blazor component."
+      "description": "Adds the /components pages, with a live example and the source of every KlinUtils.Blazor component. Has no effect on an empty app."
     },
     "skipRestore": {
       "type": "parameter",
@@ -26,24 +41,95 @@
       "displayName": "Skip restore",
       "description": "Creates the project without restoring its NuGet packages."
     },
-    "httpPort": { "type": "generated", "generator": "port", "parameters": { "low": 5000, "high": 5300 }, "replaces": "5150" },
-    "httpsPort": { "type": "generated", "generator": "port", "parameters": { "low": 7000, "high": 7300 }, "replaces": "7228" }
+    "httpPort": {
+      "type": "generated",
+      "generator": "port",
+      "parameters": {
+        "low": 5000,
+        "high": 5300
+      },
+      "replaces": "5150"
+    },
+    "httpsPort": {
+      "type": "generated",
+      "generator": "port",
+      "parameters": {
+        "low": 7000,
+        "high": 7300
+      },
+      "replaces": "7228"
+    },
+    "IncludeSamples": {
+      "type": "computed",
+      "value": "(!Empty)"
+    },
+    "Gallery": {
+      "type": "computed",
+      "value": "(IncludeShowcase && !Empty)"
+    }
   },
   "sources": [
     {
-      "exclude": [ "**/[Bb]in/**", "**/[Oo]bj/**", ".template.config/**", "**/*.user", "**/.vs/**", "**/.DS_Store" ],
+      "exclude": [
+        "**/[Bb]in/**",
+        "**/[Oo]bj/**",
+        ".template.config/**",
+        "**/*.user",
+        "**/.vs/**",
+        "**/.DS_Store"
+      ],
       "modifiers": [
-        { "condition": "(!IncludeShowcase)", "exclude": [ "src/KlinBlazor-App.Web/Components/Showcase/**", "tests/KlinBlazor-App.Web.Tests.Unit/Showcase/**" ] }
+        {
+          "condition": "(!Gallery)",
+          "exclude": [
+            "src/KlinBlazor-App.Web/Components/Showcase/**",
+            "tests/KlinBlazor-App.Web.Tests.Unit/Showcase/**"
+          ]
+        },
+        {
+          "condition": "(Empty)",
+          "exclude": [
+            "src/KlinBlazor-App.Web/Common/Format.cs",
+            "src/KlinBlazor-App.Web/Common/Policies.cs",
+            "src/KlinBlazor-App.Web/Common/StatusTone.cs",
+            "src/KlinBlazor-App.Web/Components/Charts/**",
+            "src/KlinBlazor-App.Web/Components/Layout/NotificationsMenu.razor",
+            "src/KlinBlazor-App.Web/Components/Layout/PageSearch.razor",
+            "src/KlinBlazor-App.Web/Components/Pages/Customers/**",
+            "src/KlinBlazor-App.Web/Components/Pages/Dashboard/**",
+            "src/KlinBlazor-App.Web/Components/Pages/Help/**",
+            "src/KlinBlazor-App.Web/Components/Pages/Orders/**",
+            "src/KlinBlazor-App.Web/Components/Pages/Settings/**",
+            "src/KlinBlazor-App.Web/Components/Pages/Team/**",
+            "src/KlinBlazor-App.Web/Components/Shared/StatTile.razor",
+            "src/KlinBlazor-App.Web/Data/**",
+            "tests/KlinBlazor-App.Web.Tests.Unit/CustomersViewModelTests.cs",
+            "tests/KlinBlazor-App.Web.Tests.Unit/NewOrderViewModelTests.cs"
+          ]
+        }
       ]
+    },
+    {
+      "condition": "(Empty)",
+      "source": "./.template.config/empty/",
+      "target": "./"
     }
   ],
-  "primaryOutputs": [ { "path": "KlinBlazor-App.slnx" } ],
+  "primaryOutputs": [
+    {
+      "path": "KlinBlazor-App.slnx"
+    }
+  ],
   "postActions": [
     {
       "id": "restore",
       "condition": "(!skipRestore)",
       "description": "Restore NuGet packages required by this project.",
-      "manualInstructions": [ { "text": "Run 'dotnet restore'" } ],
+      "manualInstructions": [
+        {
+          "text": "Run 'dotnet restore'"
+        }
+      ],
       "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
       "continueOnError": true
     }

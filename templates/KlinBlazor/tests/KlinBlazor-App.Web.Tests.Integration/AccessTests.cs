@@ -6,15 +6,19 @@ public sealed class AccessTests(TestSite site) : IClassFixture<TestSite>
 {
     private const string Admin = "admin@example.com";
     private const string AdminPassword = "Admin123!";
+#if IncludeSamples
     private const string Member = "member@example.com";
+#endif
     private const string MemberPassword = "Member123!";
 
     [Theory]
     [InlineData("/")]
+#if IncludeSamples
     [InlineData("/customers")]
     [InlineData("/orders")]
     [InlineData("/team")]
     [InlineData("/settings")]
+#endif
     public async Task SignedOutVisitors_AreSentToSignIn(string address)
     {
         using HttpClient browser = site.CreateBrowser();
@@ -27,6 +31,7 @@ public sealed class AccessTests(TestSite site) : IClassFixture<TestSite>
 
     [Theory]
     [InlineData("/")]
+#if IncludeSamples
     [InlineData("/customers")]
     [InlineData("/customers/new")]
     [InlineData("/customers/1")]
@@ -36,6 +41,7 @@ public sealed class AccessTests(TestSite site) : IClassFixture<TestSite>
     [InlineData("/team")]
     [InlineData("/settings")]
     [InlineData("/help")]
+#endif
     public async Task Administrators_CanOpenEveryPage(string address)
     {
         using HttpClient browser = site.CreateBrowser();
@@ -46,6 +52,7 @@ public sealed class AccessTests(TestSite site) : IClassFixture<TestSite>
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Contains("<h1", await response.Content.ReadAsStringAsync());
     }
+#if IncludeSamples
 
     [Fact]
     public async Task Members_CannotOpenTheTeamPage()
@@ -58,6 +65,7 @@ public sealed class AccessTests(TestSite site) : IClassFixture<TestSite>
         Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
         Assert.Equal("/auth/access-denied", response.Headers.Location!.AbsolutePath);
     }
+#endif
 
     [Theory]
     [InlineData("/orders", "/orders")]

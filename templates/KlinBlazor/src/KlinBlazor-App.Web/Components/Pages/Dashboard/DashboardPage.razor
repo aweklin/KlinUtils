@@ -35,7 +35,7 @@ else
                     <DataTableColumnComponent Title="Order" Field="order => order.Number" />
                     <DataTableColumnComponent Title="Customer"><a href="/customers/@context.CustomerId">@context.CustomerName</a></DataTableColumnComponent>
                     <DataTableColumnComponent Title="Date">@Format.Date(context.Date)</DataTableColumnComponent>
-                    <DataTableColumnComponent Title="Status"><BadgeComponent Label="@context.Status.ToString()" Type="Format.Tone(context.Status)" /></DataTableColumnComponent>
+                    <DataTableColumnComponent Title="Status"><BadgeComponent Label="@context.Status.ToString()" Type="StatusTone.For(context.Status)" /></DataTableColumnComponent>
                     <DataTableColumnComponent Title="Total" CssClass="number">@Format.Money(context.Total)</DataTableColumnComponent>
                 </Columns>
             </DataTableComponent>

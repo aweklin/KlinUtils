@@ -22,7 +22,7 @@
         <DataTableColumnComponent Title="Order" Field="order => order.Number" />
         <DataTableColumnComponent Title="Customer" Field="order => order.CustomerName" />
         <DataTableColumnComponent Title="Date">@Format.Date(context.Date)</DataTableColumnComponent>
-        <DataTableColumnComponent Title="Status"><BadgeComponent Label="@context.Status.ToString()" Type="Format.Tone(context.Status)" /></DataTableColumnComponent>
+        <DataTableColumnComponent Title="Status"><BadgeComponent Label="@context.Status.ToString()" Type="StatusTone.For(context.Status)" /></DataTableColumnComponent>
         <DataTableColumnComponent Title="Total" CssClass="number">@Format.Money(context.Total)</DataTableColumnComponent>
     </Columns>
     <EmptyContent>
@@ -66,7 +66,7 @@
                 }
                 <dl class="details">
                     <dt>Customer</dt><dd><a href="/customers/@order.CustomerId">@order.CustomerName</a></dd>
-                    <dt>Status</dt><dd><BadgeComponent Label="@order.Status.ToString()" Type="Format.Tone(order.Status)" /></dd>
+                    <dt>Status</dt><dd><BadgeComponent Label="@order.Status.ToString()" Type="StatusTone.For(order.Status)" /></dd>
                     <dt>Ordered</dt><dd>@Format.Date(order.Date)</dd>
                     <dt>Delivery</dt><dd>@Format.Date(order.DeliveryDate)</dd>
                 </dl>

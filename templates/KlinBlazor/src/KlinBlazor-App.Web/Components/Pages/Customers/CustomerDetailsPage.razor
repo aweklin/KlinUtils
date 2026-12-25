@@ -30,7 +30,7 @@ else
             <div class="columns-wide">
                 <section class="panel">
                     <dl class="details">
-                        <dt>Status</dt><dd><BadgeComponent Label="@customer.Status.ToString()" Type="Format.Tone(customer.Status)" /></dd>
+                        <dt>Status</dt><dd><BadgeComponent Label="@customer.Status.ToString()" Type="StatusTone.For(customer.Status)" /></dd>
                         <dt>Email</dt><dd class="actions">@customer.Email <CopyButtonComponent Text="@customer.Email" /></dd>
                         <dt>Phone</dt><dd>@(customer.Phone.Length == 0 ? "Not given" : customer.Phone)</dd>
                         <dt>City</dt><dd>@customer.City</dd>
@@ -65,7 +65,7 @@ else
                     <Columns>
                         <DataTableColumnComponent Title="Order" Field="order => order.Number" IsSortable="true" />
                         <DataTableColumnComponent Title="Date" Field="order => order.Date" IsSortable="true">@Format.Date(context.Date)</DataTableColumnComponent>
-                        <DataTableColumnComponent Title="Status"><BadgeComponent Label="@context.Status.ToString()" Type="Format.Tone(context.Status)" /></DataTableColumnComponent>
+                        <DataTableColumnComponent Title="Status"><BadgeComponent Label="@context.Status.ToString()" Type="StatusTone.For(context.Status)" /></DataTableColumnComponent>
                         <DataTableColumnComponent Title="Total" Field="order => order.Total" IsSortable="true" CssClass="number">@Format.Money(context.Total)</DataTableColumnComponent>
                     </Columns>
                 </DataTableComponent>

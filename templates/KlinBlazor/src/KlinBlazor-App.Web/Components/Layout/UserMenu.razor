@@ -8,8 +8,10 @@
             <Icon Name="chevron" Size="16" />
         </TriggerContent>
         <ChildContent>
+            @*#if (IncludeSamples) *@
             <DropdownMenuItemComponent Label="Settings" Href="/settings" />
             <DropdownMenuItemComponent Label="Help" Href="/help" />
+            @*#endif *@
             <DropdownMenuItemComponent Label="Sign out" OnClick="SignOutAsync" />
         </ChildContent>
     </DropdownMenuComponent>

@@ -22,7 +22,7 @@
         </DataTableColumnComponent>
         <DataTableColumnComponent Title="City" Field="customer => customer.City" IsSortable="true" />
         <DataTableColumnComponent Title="Status" Field="customer => customer.Status" IsSortable="true">
-            <BadgeComponent Label="@context.Status.ToString()" Type="Format.Tone(context.Status)" />
+            <BadgeComponent Label="@context.Status.ToString()" Type="StatusTone.For(context.Status)" />
         </DataTableColumnComponent>
         <DataTableColumnComponent Title="Customer since" Field="customer => customer.Since" IsSortable="true">@Format.Date(context.Since)</DataTableColumnComponent>
         <DataTableColumnComponent Title="Credit limit" Field="customer => customer.CreditLimit" IsSortable="true" CssClass="number">@Format.Money(context.CreditLimit)</DataTableColumnComponent>

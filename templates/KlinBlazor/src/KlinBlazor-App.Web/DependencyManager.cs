@@ -1,12 +1,14 @@
 using KlinBlazor_App.Web.Common;
 using KlinBlazor_App.Web.Components;
 using KlinBlazor_App.Web.Components.Pages.Auth;
+#if IncludeSamples
 using KlinBlazor_App.Web.Components.Pages.Customers;
 using KlinBlazor_App.Web.Components.Pages.Dashboard;
 using KlinBlazor_App.Web.Components.Pages.Orders;
 using KlinBlazor_App.Web.Components.Pages.Team;
 using KlinBlazor_App.Web.Data;
 using KlinBlazor_App.Web.Data.Sample;
+#endif
 
 using KlinUtils.Blazor.Extensions;
 
@@ -44,6 +46,7 @@ internal static class DependencyManager
         builder.Services.AddNavigationProvider();
         builder.Services.AddStorageProvider();
         builder.Services.AddScoped<BrowserScripts>();
+#if IncludeSamples
 
         // Sample data, kept in memory. Replace each registration with your own implementation.
         builder.Services.AddSingleton(TimeProvider.System);
@@ -59,6 +62,7 @@ internal static class DependencyManager
         builder.Services.AddTransient<OrdersViewModel>();
         builder.Services.AddTransient<NewOrderViewModel>();
         builder.Services.AddTransient<TeamViewModel>();
+#endif
     }
 
     private static void AddAuthentication(WebApplicationBuilder builder)
@@ -75,8 +79,12 @@ internal static class DependencyManager
                 options.Cookie.HttpOnly = true;
                 options.Cookie.SameSite = SameSiteMode.Lax;
             });
+#if IncludeSamples
         builder.Services.AddAuthorizationBuilder()
             .AddPolicy(Policies.ManageTeam, policy => policy.RequireRole(Roles.Administrator));
+#else
+        builder.Services.AddAuthorization();
+#endif
         builder.Services.AddCascadingAuthenticationState();
 
         // The demo accounts come from appsettings.Development.json and never work outside Development.
@@ -107,7 +115,7 @@ internal static class DependencyManager
 
         app.MapStaticAssets();
         app.MapSignOut();
-        app.MapRazorComponents<App>()
+        app.MapRazorComponents<Components.App>()
             .AddInteractiveServerRenderMode();
     }
 }

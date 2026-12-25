@@ -35,7 +35,7 @@ public sealed class CustomerDetailsViewModel(ICustomerService customers, IOrderS
                     $"{order.Number}: {order.Status}",
                     Format.Money(order.Total),
                     Format.Date(order.Date),
-                    Format.Tone(order.Status))),
+                    StatusTone.For(order.Status))),
                 new TimelineItem("Became a customer", Time: Format.Date(Customer.Since)),
             ];
         }
