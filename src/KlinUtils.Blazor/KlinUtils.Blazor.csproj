@@ -11,9 +11,14 @@
     <Product>KlinUtils.Blazor</Product>
     <Description>Reusable Blazor UI components for clean, modern, state-driven apps</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageTags>blazor;component;ui;textfield;select;file;modal;alert;checkbox</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>blazor;component;ui;textfield;select;file;modal;alert;checkbox;toast;tabs;datatable;drawer;dropdown;tooltip;autocomplete;pagination</PackageTags>
     <RepositoryUrl>https://github.com/aweklin/KlinUtils/tree/main/src/KlinUtils.Blazor</RepositoryUrl>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
 
   <ItemGroup>
     <SupportedPlatform Include="browser" />

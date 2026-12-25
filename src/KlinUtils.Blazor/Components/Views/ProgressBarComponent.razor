@@ -1,0 +1,22 @@
+@using KlinUtils.Blazor.Internal
+
+<div class="@CssClass">
+    @if (!string.IsNullOrWhiteSpace(Label) || (ShowPercentage && Percentage is not null))
+    {
+        <div class="mb-1 flex justify-between text-sm text-gray-700">
+            <span>@Label</span>
+            @if (ShowPercentage && Percentage is not null)
+            {
+                <span>@PercentageText</span>
+            }
+        </div>
+    }
+    <div role="progressbar"
+         aria-label="@(string.IsNullOrWhiteSpace(Label) ? "Progress" : Label)"
+         aria-valuemin="0"
+         aria-valuemax="100"
+         aria-valuenow="@AriaValue"
+         class="h-2 w-full overflow-hidden rounded-full bg-gray-200">
+        <div class="h-full rounded-full transition-all @AlertStyles.Solid(Type) @(Percentage is null ? "w-full animate-pulse" : string.Empty)" style="@WidthStyle"></div>
+    </div>
+</div>

@@ -1,0 +1,13 @@
+@inherits InputComponentBase<TimeOnly?>
+
+<input type="time"
+       @attributes="AdditionalAttributes"
+       value="@Format(Value)"
+       min="@Format(Min)"
+       max="@Format(Max)"
+       step="@StepSeconds"
+       class="@CssClass"
+       required="@IsRequired"
+       disabled="@IsDisabled"
+       aria-invalid="@AriaInvalid"
+       @onchange="OnChangeAsync" />

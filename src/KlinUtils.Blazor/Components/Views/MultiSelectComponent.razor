@@ -1,0 +1,38 @@
+@typeparam T
+@inherits InputComponentBase<IReadOnlyList<T>>
+@using KlinUtils.Blazor.Internal
+
+<div class="relative text-left" @onkeydown="OnKeyDownAsync" @onkeydown:stopPropagation="_isOpen">
+    <button type="button"
+            @attributes="AdditionalAttributes"
+            @ref="_trigger"
+            aria-haspopup="true"
+            aria-expanded="@Aria.Bool(_isOpen)"
+            aria-controls="@(_isOpen ? _panelId : null)"
+            aria-invalid="@AriaInvalid"
+            disabled="@IsDisabled"
+            class="@CssClass"
+            @onclick="Toggle">
+        <span class="truncate @(SelectedItems.Count == 0 ? "text-gray-500" : "text-gray-800")">@Summary</span>
+        <span class="ml-2 text-xs" aria-hidden="true">&#9662;</span>
+    </button>
+    @if (_isOpen)
+    {
+        <div class="fixed inset-0 z-40" aria-hidden="true" @onclick="Close"></div>
+        <div id="@_panelId" role="group" aria-label="@Placeholder" class="absolute z-50 mt-1 max-h-72 w-full overflow-auto rounded-md border border-gray-200 bg-white py-1 text-sm shadow-lg">
+            @if (IsFilterable)
+            {
+                <div class="px-3 py-2">
+                    <input type="text" @bind="_filter" @bind:event="oninput" placeholder="@FilterPlaceholder" aria-label="@FilterPlaceholder" autocomplete="off" class="w-full rounded border px-3 py-1.5" />
+                </div>
+            }
+            @foreach (SelectItem item in FilteredItems)
+            {
+                <label @key="item.Value" class="flex cursor-pointer items-center gap-2 px-4 py-2 text-gray-800 hover:bg-gray-100">
+                    <input type="checkbox" checked="@IsSelected(item)" class="h-4 w-4 accent-green-700" @onchange="() => ToggleItemAsync(item)" />
+                    <span>@item.Text</span>
+                </label>
+            }
+        </div>
+    }
+</div>

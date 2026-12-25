@@ -1,0 +1,12 @@
+@if (Href is not null && !IsDisabled)
+{
+    <a @ref="_element" role="menuitem" tabindex="-1" href="@Href" class="@ItemClass" @onclick="ClickAsync">
+        @(ChildContent ?? (@<text>@Label</text>))
+    </a>
+}
+else
+{
+    <button @ref="_element" type="button" role="menuitem" tabindex="-1" class="@ItemClass" disabled="@IsDisabled" @onclick="ClickAsync">
+        @(ChildContent ?? (@<text>@Label</text>))
+    </button>
+}

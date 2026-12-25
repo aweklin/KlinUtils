@@ -1,0 +1,29 @@
+@using KlinUtils.Blazor.Internal
+
+<div class="relative inline-block text-left" @onkeydown="OnKeyDownAsync" @onkeydown:stopPropagation="IsOpen">
+    <button type="button"
+            @attributes="AdditionalAttributes"
+            @ref="_trigger"
+            class="@CssClass"
+            aria-haspopup="dialog"
+            aria-expanded="@Aria.Bool(IsOpen)"
+            aria-controls="@(IsOpen ? _panelId : null)"
+            disabled="@IsDisabled"
+            @onclick="ToggleAsync">
+        @if (TriggerContent is not null)
+        {
+            @TriggerContent
+        }
+        else
+        {
+            @Label
+        }
+    </button>
+    @if (IsOpen)
+    {
+        <div class="fixed inset-0 z-40" aria-hidden="true" @onclick="CloseAsync"></div>
+        <div id="@_panelId" role="dialog" aria-label="@Label" class="absolute z-50 @OverlayStyles.Position(Placement) @PanelCssClass">
+            @ChildContent
+        </div>
+    }
+</div>

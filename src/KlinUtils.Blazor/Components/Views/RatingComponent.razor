@@ -1,0 +1,25 @@
+@inherits InputComponentBase<int>
+@using KlinUtils.Blazor.Internal
+
+@if (IsReadOnly)
+{
+    <span @attributes="AdditionalAttributes" role="img" aria-label="@Describe(Value)" class="inline-flex text-2xl @CssClass">
+        @for (int i = 1; i <= Max; i++)
+        {
+            <span aria-hidden="true" class="@StarClass(i)">&#9733;</span>
+        }
+    </span>
+}
+else
+{
+    <span @attributes="AdditionalAttributes" role="radiogroup" aria-label="@Label" aria-invalid="@AriaInvalid" class="inline-flex text-2xl @CssClass">
+        @for (int i = 1; i <= Max; i++)
+        {
+            int rating = i;
+            <label class="relative @StarClass(rating) @(IsDisabled ? "cursor-not-allowed opacity-50" : "cursor-pointer") rounded has-focus-visible:outline-2 has-focus-visible:outline-green-700">
+                <input type="radio" name="@_name" value="@rating" checked="@(rating == Value)" disabled="@IsDisabled" required="@IsRequired" aria-label="@Describe(rating)" class="sr-only" @onchange="() => SetValue(rating)" />
+                <span aria-hidden="true">&#9733;</span>
+            </label>
+        }
+    </span>
+}

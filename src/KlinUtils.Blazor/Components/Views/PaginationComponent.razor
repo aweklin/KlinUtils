@@ -1,0 +1,22 @@
+@if (TotalPages > 0)
+{
+    <nav aria-label="@AriaLabel" class="@CssClass">
+        <button type="button" class="@ButtonClass(false)" disabled="@(IsDisabled || Page <= 1)" aria-label="@PreviousLabel" @onclick="() => GoToAsync(Page - 1)">&#8249;</button>
+        @foreach (int? page in GetPages())
+        {
+            if (page is { } number)
+            {
+                <button type="button"
+                        class="@ButtonClass(number == Page)"
+                        aria-current="@(number == Page ? "page" : null)"
+                        disabled="@IsDisabled"
+                        @onclick="() => GoToAsync(number)">@number</button>
+            }
+            else
+            {
+                <span class="px-2 text-gray-500" aria-hidden="true">&#8230;</span>
+            }
+        }
+        <button type="button" class="@ButtonClass(false)" disabled="@(IsDisabled || Page >= TotalPages)" aria-label="@NextLabel" @onclick="() => GoToAsync(Page + 1)">&#8250;</button>
+    </nav>
+}

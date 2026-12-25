@@ -1,0 +1,9 @@
+@import "tailwindcss" source(none);
+@source "../src/KlinUtils.Blazor/**/*.{razor,cs}";
+
+/* Tailwind 4 draws plain borders in the text colour, which is too heavy around form fields. */
+@layer base {
+  :where(input, select, textarea, button) {
+    border-color: var(--color-gray-500);
+  }
+}

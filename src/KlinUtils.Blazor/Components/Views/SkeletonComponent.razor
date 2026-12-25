@@ -1,0 +1,15 @@
+<div aria-hidden="true" class="animate-pulse @CssClass">
+    @if (IsCircle)
+    {
+        <div class="h-12 w-12 rounded-full bg-gray-200"></div>
+    }
+    else
+    {
+        <div class="space-y-3">
+            @for (int i = 0; i < Lines; i++)
+            {
+                <div class="h-4 rounded bg-gray-200 @(i > 0 && i == Lines - 1 ? "w-2/3" : "w-full")"></div>
+            }
+        </div>
+    }
+</div>

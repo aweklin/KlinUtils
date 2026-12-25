@@ -1,0 +1,6 @@
+<div role="region" aria-label="@AriaLabel" class="pointer-events-none fixed z-[100] flex w-full max-w-sm flex-col gap-3 p-4 @PositionClass @CssClass">
+    @foreach (ToastMessage toast in ToastService.Toasts.Take(MaxVisible))
+    {
+        <ToastComponent @key="toast.Id" Toast="toast" DismissLabel="@DismissLabel" OnDismissed="Dismiss" />
+    }
+</div>

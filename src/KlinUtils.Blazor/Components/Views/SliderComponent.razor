@@ -1,0 +1,19 @@
+@using System.Globalization
+@inherits InputComponentBase<double>
+
+<div class="flex items-center gap-3 @CssClass">
+    <input type="range"
+           @attributes="AdditionalAttributes"
+           min="@Format(Min)"
+           max="@Format(Max)"
+           step="@Format(Step)"
+           value="@Format(Value)"
+           disabled="@IsDisabled"
+           aria-invalid="@AriaInvalid"
+           class="w-full cursor-pointer accent-green-700 disabled:cursor-not-allowed disabled:opacity-50"
+           @oninput="OnInputAsync" />
+    @if (ShowValue)
+    {
+        <output class="min-w-10 text-right text-sm text-gray-700">@Value.ToString(ValueFormat, CultureInfo.CurrentCulture)</output>
+    }
+</div>

@@ -1,0 +1,39 @@
+<ol class="@CssClass">
+    @for (int i = 0; i < Steps.Count; i++)
+    {
+        int index = i;
+        StepItem step = Steps[i];
+        bool isDone = i < CurrentStep;
+        bool isCurrent = i == CurrentStep;
+        <li class="flex flex-1 items-start gap-3" aria-current="@(isCurrent ? "step" : null)">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 text-sm font-semibold @(isDone ? "border-green-700 bg-green-700 text-white" : isCurrent ? "border-green-700 text-green-700" : "border-gray-300 text-gray-500")" aria-hidden="true">
+                @if (isDone)
+                {
+                    <text>&#10003;</text>
+                }
+                else
+                {
+                    @(i + 1)
+                }
+            </span>
+            <span class="min-w-0 text-left text-sm">
+                @if (isDone)
+                {
+                    <span class="sr-only">@CompletedLabel </span>
+                }
+                @if (CanSelectCompleted && isDone)
+                {
+                    <button type="button" class="cursor-pointer font-medium text-gray-900 hover:underline" @onclick="() => SelectAsync(index)">@step.Title</button>
+                }
+                else
+                {
+                    <span class="font-medium @(isCurrent || isDone ? "text-gray-900" : "text-gray-500")">@step.Title</span>
+                }
+                @if (!string.IsNullOrWhiteSpace(step.Description))
+                {
+                    <span class="block text-gray-500">@step.Description</span>
+                }
+            </span>
+        </li>
+    }
+</ol>

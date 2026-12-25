@@ -1,0 +1,16 @@
+@if (IsVertical)
+{
+    <div role="separator" aria-orientation="vertical" class="mx-2 w-px self-stretch bg-gray-200 @CssClass"></div>
+}
+else if (string.IsNullOrWhiteSpace(Label))
+{
+    <hr class="my-4 border-t border-gray-200 @CssClass" />
+}
+else
+{
+    <div class="my-4 flex items-center gap-3 text-sm text-gray-500 @CssClass">
+        <span class="h-px flex-1 bg-gray-200" aria-hidden="true"></span>
+        <span>@Label</span>
+        <span class="h-px flex-1 bg-gray-200" aria-hidden="true"></span>
+    </div>
+}

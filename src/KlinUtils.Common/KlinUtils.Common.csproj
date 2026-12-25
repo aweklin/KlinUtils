@@ -11,9 +11,14 @@
     <Product>KlinUtils.Common</Product>
     <Description>Reusable utilities, such as enum</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>utils;</PackageTags>
     <RepositoryUrl>https://github.com/aweklin/KlinUtils/tree/main/src/KlinUtils.Common</RepositoryUrl>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
 
   <ItemGroup>
     <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">

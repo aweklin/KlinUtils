@@ -1,0 +1,16 @@
+<fieldset class="@CssClass" disabled="@IsDisabled">
+    @if (!string.IsNullOrWhiteSpace(Legend))
+    {
+        <legend class="mb-1 text-sm font-medium text-gray-700">@Legend</legend>
+    }
+    <div class="flex flex-wrap items-end gap-3">
+        <label class="flex-1 text-sm text-gray-700">
+            <span>@StartLabel</span>
+            <input type="date" value="@Format(StartDate)" min="@Format(Min)" max="@Format(EndDate ?? Max)" required="@IsRequired" class="@InputCssClass" @onchange="OnStartChangedAsync" />
+        </label>
+        <label class="flex-1 text-sm text-gray-700">
+            <span>@EndLabel</span>
+            <input type="date" value="@Format(EndDate)" min="@Format(StartDate ?? Min)" max="@Format(Max)" required="@IsRequired" class="@InputCssClass" @onchange="OnEndChangedAsync" />
+        </label>
+    </div>
+</fieldset>

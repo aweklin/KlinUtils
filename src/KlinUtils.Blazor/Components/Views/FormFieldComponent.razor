@@ -1,0 +1,22 @@
+<div class="@CssClass">
+    @if (For is null)
+    {
+        <label class="block">
+            <span class="text-sm font-medium text-gray-700">@Label@if (IsRequired) {<span class="text-red-600" aria-hidden="true"> *</span>}</span>
+            @ChildContent
+        </label>
+    }
+    else
+    {
+        <label for="@For" class="text-sm font-medium text-gray-700">@Label@if (IsRequired) {<span class="text-red-600" aria-hidden="true"> *</span>}</label>
+        @ChildContent
+    }
+    @if (!string.IsNullOrWhiteSpace(HelpText))
+    {
+        <p class="mt-1 text-sm text-gray-500">@HelpText</p>
+    }
+    @if (!string.IsNullOrWhiteSpace(Error))
+    {
+        <p class="mt-1 text-sm text-red-700" role="alert">@Error</p>
+    }
+</div>

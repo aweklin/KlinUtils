@@ -1,0 +1,14 @@
+@using KlinUtils.Blazor.Internal
+
+<button type="button"
+        @ref="_button"
+        role="tab"
+        id="@TabId"
+        aria-selected="@Aria.Bool(IsActive)"
+        aria-controls="@(IsActive ? PanelId : null)"
+        tabindex="@(IsActive ? 0 : -1)"
+        disabled="@IsDisabled"
+        class="-mb-px cursor-pointer whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50 @(IsActive ? "border-green-700 text-green-700" : "border-transparent text-gray-600 hover:text-gray-900")"
+        @onclick="ActivateAsync">
+    @(TitleContent ?? (@<text>@Title</text>))
+</button>

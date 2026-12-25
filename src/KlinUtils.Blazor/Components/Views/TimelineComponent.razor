@@ -1,0 +1,26 @@
+@using KlinUtils.Blazor.Internal
+
+<ol class="@CssClass">
+    @foreach (TimelineItem item in Items)
+    {
+        <li class="relative pb-6 pl-6 last:pb-0">
+            <span aria-hidden="true" class="absolute -left-1.5 top-1.5 h-3 w-3 rounded-full @AlertStyles.Solid(item.Type)"></span>
+            @if (ItemTemplate is not null)
+            {
+                @ItemTemplate(item)
+            }
+            else
+            {
+                @if (!string.IsNullOrWhiteSpace(item.Time))
+                {
+                    <p class="text-xs text-gray-500">@item.Time</p>
+                }
+                <p class="font-medium text-gray-900">@item.Title</p>
+                @if (!string.IsNullOrWhiteSpace(item.Description))
+                {
+                    <p class="text-sm text-gray-600">@item.Description</p>
+                }
+            }
+        </li>
+    }
+</ol>
